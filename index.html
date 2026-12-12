@@ -603,7 +603,7 @@ const BANK_TF = [
 
 // 2. SCEGLI LA PAROLA CORRETTA (22 domande, ordine dei bottoni mescolato in fase di generazione)
 const BANK_PICK = [
-  {id:'pk01',q:'Una porzione definita di materia (un oggetto, un animale, una persona) si chiama {corpo fisico|vuoto}.',a:0,e:'Il corpo fisico è una porzione definita di materia; il vuoto è uno spazio senza particelle.',r:'r-materia'},
+  {id:'pk01',q:'Uno spazio completamente senza particelle si chiama {vuoto|aria}.',a:0,e:"Il vuoto è uno spazio senza particelle; l'aria invece è materia.",r:'r-materia'},
   {id:'pk02',q:'In natura esistono circa {90|900} tipi di atomi.',a:0,e:'In natura ci sono 90 tipi di atomi (ferro, ossigeno, idrogeno, carbonio...).',r:'r-materia'},
   {id:'pk03',q:'Il ferro, formato da atomi dello stesso tipo, è una sostanza {semplice|composta}.',a:0,e:'Sostanza semplice: atomi dello stesso tipo (ferro, argento, rame, elio, ossigeno).',r:'r-materia'},
   {id:'pk04',q:"L'anidride carbonica, formata da carbonio e ossigeno, è una sostanza {composta|semplice}.",a:0,e:'Le sostanze composte sono formate da atomi di tipo diverso.',r:'r-materia'},
@@ -745,60 +745,53 @@ const ATOMS = [
   {id:'idrogeno',name:'Idrogeno', pf:-259, pb:-253, yMin:-270, yMax:-240, step:5,   minor:0,   tStart:-268, tEnd:-243, temps:{Solido:[-270,-265,-262],       Liquido:[-257,-256,-255],      Aeriforme:[-240,-200,-100,20]}}
 ];
 
-// 7. MINI CRUCIVERBA (52 parole senza accenti, tutte rigorosamente dagli Appunti definitivi pag. 1-3)
+// 7. MINI CRUCIVERBA (45 parole chiare e accessibili per la 1ª media, senza accenti, dagli Appunti pag. 1-3)
 const BANK_CW = [
   {id:'cw01',w:'MATERIA',c:'Tutto ciò che ha una massa e occupa un volume.',r:'r-materia'},
-  {id:'cw02',w:'MASSA',c:'Insieme al volume, ogni corpo di materia ne ha una.',r:'r-materia'},
-  {id:'cw03',w:'VOLUME',c:'Lo spazio occupato dalla materia.',r:'r-materia'},
-  {id:'cw04',w:'ARIA',c:'Non si vede, ma è materia (non è il vuoto).',r:'r-materia'},
-  {id:'cw05',w:'CORPO',c:'Porzione definita di materia: oggetto, animale o persona.',r:'r-materia'},
-  {id:'cw06',w:'ENERGIA',c:'Non è materia: causa cambiamenti e si trasforma.',r:'r-materia'},
-  {id:'cw07',w:'LUCE',c:'Una forma di energia, insieme al calore e al movimento.',r:'r-materia'},
-  {id:'cw08',w:'CALORE',c:'Forma di energia (termica) che passa dal corpo caldo a quello freddo.',r:'r-calore'},
-  {id:'cw09',w:'ATOMO',c:'La particella fondamentale della materia; vuol dire "indivisibile".',r:'r-materia'},
+  {id:'cw02',w:'MASSA',c:'La quantità di materia di un oggetto; insieme al volume definisce la materia.',r:'r-materia'},
+  {id:'cw03',w:'VOLUME',c:'Lo spazio occupato da un oggetto o da una sostanza.',r:'r-materia'},
+  {id:'cw04',w:'ARIA',c:'Non si vede ma ci circonda e la respiriamo: è materia, non è il vuoto.',r:'r-materia'},
+  {id:'cw06',w:'ENERGIA',c:'Non è materia: causa cambiamenti, non si crea e non si distrugge ma si trasforma.',r:'r-materia'},
+  {id:'cw07',w:'LUCE',c:'Forma di energia che ci permette di vedere (come il calore, non è materia).',r:'r-materia'},
+  {id:'cw08',w:'CALORE',c:'Forma di energia termica che passa sempre dal corpo più caldo a quello più freddo.',r:'r-calore'},
+  {id:'cw09',w:'ATOMO',c:'La particella fondamentale della materia; il suo nome significa «indivisibile».',r:'r-materia'},
   {id:'cw10',w:'MOLECOLA',c:'La più piccola parte di una sostanza che ne mantiene le proprietà.',r:'r-materia'},
-  {id:'cw11',w:'COMPOSTO',c:'Sostanza formata da atomi di tipo diverso, come acqua e anidride carbonica.',r:'r-materia'},
-  {id:'cw12',w:'VUOTO',c:'Uno spazio completamente senza particelle.',r:'r-materia'},
-  {id:'cw13',w:'FERRO',c:'Sostanza semplice solida e buon conduttore termico.',r:'r-materia',grp:'metallo'},
-  {id:'cw14',w:'RAME',c:'Metallo, sostanza semplice e buon conduttore termico.',r:'r-propagazione',grp:'metallo'},
-  {id:'cw15',w:'ARGENTO',c:'Sostanza semplice formata da atomi dello stesso tipo (metallo).',r:'r-materia',grp:'semplice'},
-  {id:'cw16',w:'ELIO',c:'Sostanza semplice formata da atomi dello stesso tipo (4 lettere).',r:'r-materia',grp:'semplice'},
-  {id:'cw17',w:'OSSIGENO',c:'Gas a temperatura ambiente; presente nell’acqua e nell’anidride carbonica.',r:'r-materia'},
-  {id:'cw18',w:'IDROGENO',c:'Nell’acqua ce ne sono 2 atomi insieme a 1 di ossigeno.',r:'r-materia'},
-  {id:'cw19',w:'CARBONIO',c:'Nell’anidride carbonica ce n’è 1 atomo insieme a 2 di ossigeno.',r:'r-materia'},
-  {id:'cw20',w:'SOLIDO',c:'Stato della materia con forma propria e volume proprio.',r:'r-stati'},
-  {id:'cw21',w:'LIQUIDO',c:'Stato con volume proprio ma che prende la forma del recipiente.',r:'r-stati'},
-  {id:'cw22',w:'AERIFORME',c:'Stato senza forma né volume propri, comprimibile.',r:'r-stati'},
-  {id:'cw23',w:'PLASMA',c:'Specie di gas con proprietà elettriche (Sole, stelle, fulmini).',r:'r-stati'},
-  {id:'cw24',w:'COESIONE',c:'Forze che tengono unite le particelle della stessa sostanza.',r:'r-forze'},
-  {id:'cw25',w:'ADESIONE',c:'Forze tra sostanze diverse: fanno salire l’acqua nel capillare.',r:'r-forze'},
-  {id:'cw26',w:'QUARZO',c:'Solido cristallino con particelle ordinate, insieme a sale e diamante.',r:'r-solidi',grp:'cristallo'},
-  {id:'cw27',w:'DIAMANTE',c:'Solido cristallino con particelle ordinate, insieme a sale e quarzo.',r:'r-solidi',grp:'cristallo'},
-  {id:'cw28',w:'SALE',c:'Solido cristallino con particelle ordinate, insieme a diamante e quarzo.',r:'r-solidi',grp:'cristallo'},
-  {id:'cw29',w:'AMORFO',c:'Solido con particelle disordinate; vuol dire "senza forma".',r:'r-solidi'},
-  {id:'cw30',w:'VETRO',c:'Solido amorfo e isolante termico; punto di fusione 1700 °C.',r:'r-solidi'},
-  {id:'cw31',w:'MERCURIO',c:'Nel tubo capillare scende perché vincono le forze di coesione.',r:'r-liquidi'},
-  {id:'cw32',w:'MIELE',c:'Tra acqua, olio e miele è il fluido più viscoso.',r:'r-liquidi'},
-  {id:'cw33',w:'FLUIDO',c:'Parola che indica un liquido oppure un aeriforme.',r:'r-liquidi'},
-  {id:'cw34',w:'VAPORE',c:'Viene da una sostanza che a temperatura ambiente è liquida.',r:'r-aeriformi'},
-  {id:'cw35',w:'GAS',c:'È aeriforme già a temperatura ambiente (ossigeno, metano, aria).',r:'r-aeriformi'},
-  {id:'cw36',w:'BRONZO',c:'Solido in cui raramente avviene la diffusione.',r:'r-aeriformi'},
-  {id:'cw37',w:'BULBO',c:'Una delle tre parti del termometro, con capillare e scala graduata.',r:'r-misura'},
-  {id:'cw38',w:'CELSIUS',c:'La scala centigrada della temperatura (0 °C e 100 °C).',r:'r-misura'},
-  {id:'cw39',w:'JOULE',c:'Unità di misura del calore nel Sistema Internazionale.',r:'r-misura'},
-  {id:'cw40',w:'CALORIA',c:'Calore per scaldare di 1 °C un grammo di acqua distillata.',r:'r-misura'},
-  {id:'cw41',w:'GHIACCIO',c:'Acqua allo stato solido: è meno denso dell’acqua liquida e galleggia.',r:'r-dilatazione'},
-  {id:'cw42',w:'METALLI',c:'Buoni conduttori termici: acciaio, rame, ferro.',r:'r-propagazione'},
-  {id:'cw43',w:'LEGNO',c:'Isolante termico, insieme a plastica, vetro e lana.',r:'r-propagazione',grp:'isolante'},
-  {id:'cw44',w:'LANA',c:'Isolante termico, insieme a plastica, legno e vetro.',r:'r-propagazione',grp:'isolante'},
-  {id:'cw45',w:'PLASTICA',c:'Isolante termico, insieme a legno, vetro e lana.',r:'r-propagazione',grp:'isolante'},
-  {id:'cw46',w:'SOLE',c:'Il suo calore arriva sulla Terra per irraggiamento, anche nel vuoto.',r:'r-propagazione'},
-  {id:'cw47',w:'FUSIONE',c:'Passaggio di stato da solido a liquido fornendo calore.',r:'r-passaggi'},
-  {id:'cw48',w:'SOSTA',c:'Tratto piatto della curva di riscaldamento: ... termica.',r:'r-curva'},
-  {id:'cw49',w:'LATENTE',c:'Calore "nascosto" che allenta e rompe i legami durante il passaggio di stato.',r:'r-curva'},
-  {id:'cw50',w:'PIANTE',c:'Usano la capillarità per portare l’acqua alle foglie.',r:'r-liquidi'},
-  {id:'cw51',w:'METANO',c:'Esempio di gas, aeriforme già a temperatura ambiente.',r:'r-aeriformi'},
-  {id:'cw52',w:'ALCOL',c:'Sostanza liquida a temperatura ambiente da cui si forma un vapore.',r:'r-aeriformi'}
+  {id:'cw11',w:'COMPOSTO',c:"Sostanza formata da atomi di tipo diverso, come l'acqua e l'anidride carbonica.",r:'r-materia'},
+  {id:'cw12',w:'VUOTO',c:'Uno spazio completamente privo di particelle.',r:'r-materia'},
+  {id:'cw17',w:'OSSIGENO',c:"Il gas che respiriamo; è presente sia nell'acqua sia nell'anidride carbonica.",r:'r-materia'},
+  {id:'cw18',w:'IDROGENO',c:"In una molecola d'acqua ce ne sono 2 atomi insieme a 1 di ossigeno.",r:'r-materia'},
+  {id:'cw19',w:'CARBONIO',c:"Nell'anidride carbonica ce n'è 1 atomo insieme a 2 di ossigeno.",r:'r-materia'},
+  {id:'cw20',w:'SOLIDO',c:'Stato della materia che ha sia forma propria sia volume proprio.',r:'r-stati'},
+  {id:'cw21',w:'LIQUIDO',c:'Stato della materia che ha volume proprio ma prende la forma del recipiente.',r:'r-stati'},
+  {id:'cw22',w:'AERIFORME',c:'Stato della materia senza forma né volume propri, che si può comprimere.',r:'r-stati'},
+  {id:'cw23',w:'PLASMA',c:'Il quarto stato della materia, simile a un gas elettrico: forma il Sole, le stelle e i fulmini.',r:'r-stati'},
+  {id:'cw24',w:'COESIONE',c:'Forze che tengono unite tra loro le particelle della stessa sostanza.',r:'r-forze'},
+  {id:'cw25',w:'ADESIONE',c:"Forze tra sostanze diverse, per esempio tra l'acqua e la parete del bicchiere.",r:'r-forze'},
+  {id:'cw26',w:'CRISTALLI',c:'Solidi con le particelle disposte in modo ordinato, come sale, diamante e quarzo.',r:'r-solidi'},
+  {id:'cw29',w:'AMORFO',c:'Solido con particelle disordinate come il vetro; significa «senza forma».',r:'r-solidi'},
+  {id:'cw30',w:'VETRO',c:'Solido amorfo trasparente, isolante termico, che fonde a 1700 °C.',r:'r-solidi'},
+  {id:'cw31',w:'MERCURIO',c:'Liquido metallico che in un tubo capillare scende perché vincono le forze di coesione.',r:'r-liquidi'},
+  {id:'cw32',w:'MIELE',c:"Tra i liquidi studiati è molto più viscoso dell'acqua e dell'olio, denso e dolce.",r:'r-liquidi'},
+  {id:'cw33',w:'FLUIDO',c:'Nome unico che indica sia i liquidi sia gli aeriformi.',r:'r-liquidi'},
+  {id:'cw34',w:'VAPORE',c:"Quello che si forma dall'acqua quando bolle: ... acqueo.",r:'r-aeriformi'},
+  {id:'cw35',w:'GAS',c:'Sostanza che è già aeriforme a temperatura ambiente, come ossigeno e metano.',r:'r-aeriformi'},
+  {id:'cw36',w:'DIFFUSIONE',c:'Proprietà per cui le particelle si spargono da sole occupando tutto lo spazio disponibile.',r:'r-aeriformi'},
+  {id:'cw37',w:'BULBO',c:'La parte arrotondata del termometro, insieme al capillare e alla scala graduata.',r:'r-misura'},
+  {id:'cw38',w:'CELSIUS',c:"La scala centigrada della temperatura in cui il ghiaccio fonde a 0 °C e l'acqua bolle a 100 °C.",r:'r-misura'},
+  {id:'cw39',w:'JOULE',c:'Unità di misura del calore nel Sistema Internazionale (simbolo J).',r:'r-misura'},
+  {id:'cw40',w:'CALORIA',c:'Il calore che serve per scaldare di 1 °C un grammo di acqua distillata.',r:'r-misura'},
+  {id:'cw41',w:'GHIACCIO',c:"Acqua allo stato solido: è meno denso dell'acqua liquida e quindi galleggia.",r:'r-dilatazione'},
+  {id:'cw42',w:'METALLI',c:'Materiali come ferro, rame e acciaio che conducono molto bene il calore.',r:'r-propagazione'},
+  {id:'cw43',w:'ISOLANTI',c:'Materiali come legno, plastica, vetro e lana che non fanno passare facilmente il calore.',r:'r-propagazione'},
+  {id:'cw44',w:'CONDUZIONE',c:'Modo in cui il calore si propaga nei solidi per contatto, senza spostamento di materia.',r:'r-propagazione'},
+  {id:'cw45',w:'CONVEZIONE',c:'Modo in cui il calore si propaga nei fluidi formando i moti convettivi.',r:'r-propagazione'},
+  {id:'cw46',w:'SOLE',c:'Il suo calore raggiunge la Terra per irraggiamento attraversando lo spazio vuoto.',r:'r-propagazione'},
+  {id:'cw47',w:'FUSIONE',c:'Passaggio di stato da solido a liquido quando si fornisce calore.',r:'r-passaggi'},
+  {id:'cw48',w:'SOSTA',c:'Il tratto orizzontale della curva di riscaldamento in cui la temperatura non cambia: ... termica.',r:'r-curva'},
+  {id:'cw49',w:'LATENTE',c:'Il calore «nascosto» che serve a rompere i legami durante un passaggio di stato.',r:'r-curva'},
+  {id:'cw50',w:'PIANTE',c:"Usano la capillarità per far salire l'acqua fino alle foglie.",r:'r-liquidi'},
+  {id:'cw51',w:'TERMOMETRO',c:'Lo strumento usato per misurare la temperatura.',r:'r-misura'},
+  {id:'cw52',w:'BRINAMENTO',c:'Passaggio diretto da aeriforme a solido quando si toglie calore.',r:'r-passaggi'}
 ];
 
 // 8. DOMANDE APERTE (16 domande singole da 2 punti ciascuna, 100% da pag. 1-3)
@@ -905,7 +898,7 @@ const BANK_OPEN = [
 // MOTORE DI GENERAZIONE CASUALE (STILE QUIZ PATENTE) E STATO APPLICAZIONE
 // ============================================================================
 (function(){
-const LS = 'scienzeA2_gen_v5';
+const LS = 'scienzeA2_gen_v6';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1102,7 +1095,7 @@ try {
     if(Array.isArray(raw.history)) S.history = raw.history.slice(0, 12);
     if(raw.quiz && raw.st){ S.quiz = raw.quiz; S.st = Object.assign(blankState(), raw.st); }
   } else {
-    const old = JSON.parse(localStorage.getItem('scienzeA2_gen_v4') || localStorage.getItem('scienzeA2_gen_v3') || localStorage.getItem('scienzeA2_gen_v2') || 'null');
+    const old = JSON.parse(localStorage.getItem('scienzeA2_gen_v5') || localStorage.getItem('scienzeA2_gen_v4') || localStorage.getItem('scienzeA2_gen_v3') || localStorage.getItem('scienzeA2_gen_v2') || 'null');
     if(old && typeof old === 'object'){
       if(old.theme) S.theme = old.theme;
       if(old.mode === 'train' || old.mode === 'sim') S.mode = old.mode;
