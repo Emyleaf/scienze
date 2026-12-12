@@ -794,111 +794,142 @@ const BANK_CW = [
   {id:'cw52',w:'BRINAMENTO',c:'Passaggio diretto da aeriforme a solido quando si toglie calore.',r:'r-passaggi'}
 ];
 
-// 8. DOMANDE APERTE (16 domande singole da 2 punti ciascuna, 100% da pag. 1-3)
+// 8. DOMANDE APERTE (16 domande singole da 2 punti ciascuna, correzione flessibile e attinente alla domanda)
 const BANK_OPEN = [
   {id:'op01',q:"Che cos'è la materia?",r:'r-materia',
    rub:[
-    {t:'È tutto ciò che ha una massa e occupa un volume.',k:[['massa'],['volume']]},
-    {t:"Anche l'aria è materia (ed è formata da particelle sempre in movimento).",k:[['aria','particell','moviment']]}
+    {t:'Ha una massa (o un peso).',k:[['mass','pes']]},
+    {t:'Occupa un volume (o uno spazio).',k:[['volum','spazi']]}
    ],
-   m:"La materia è tutto ciò che ha una massa e occupa un volume. Anche l'aria è materia, anche se non si vede, ed è formata da particelle sempre in movimento."},
+   m:"La materia è tutto ciò che ha una massa e occupa un volume (uno spazio). Anche l'aria è materia."},
   {id:'op02',q:"Che cos'è l'energia?",r:'r-materia',
+   full:{any:[
+     [['capacit','forza','serve','permett','provoc','caus'],['cambiament','trasform','effett','lavor','moviment','muov']],
+     [['non e materia','non materia'],['cambiament','effett','trasform','luce','calor','moviment']]
+   ]},
    rub:[
-    {t:'Non è materia: è la capacità di causare cambiamenti o produrre effetti sulla materia.',k:[['non e materia','cambiament','effetti']]},
-    {t:'Forme di energia sono luce, calore e movimento; non si crea e non si distrugge, ma si trasforma.',k:[['luce','calore','moviment','trasforma','non si crea']]}
+    {t:'È la capacità di causare cambiamenti o produrre effetti sulla materia (non è materia).',k:[['non e materia','non materia','cambiament','effett','lavor','capacit','trasform']]},
+    {t:'Può presentarsi in varie forme (luce, calore, movimento) e si trasforma senza crearsi né distruggersi.',k:[['luce','calor','moviment','trasform','non si crea','non si distrugg','forme','muov']]}
    ],
-   m:"L'energia non è materia: è la capacità di causare cambiamenti o produrre effetti sulla materia. Esempi di energia sono la luce, il calore e il movimento; l'energia non si crea e non si distrugge, ma si trasforma."},
+   m:"L'energia non è materia: è la capacità di causare cambiamenti o produrre effetti sulla materia (come luce, calore e movimento). Non si crea e non si distrugge, ma si trasforma."},
   {id:'op03',q:"Che cos'è una molecola?",r:'r-materia',
    rub:[
-    {t:'È la più piccola parte di una sostanza che ne mantiene le proprietà.',k:[['piu piccola','propriet']]},
-    {t:"È formata da atomi (esempio: acqua = 2 atomi di idrogeno + 1 di ossigeno, oppure anidride carbonica = 1 di carbonio + 2 di ossigeno).",k:[['atom'],['acqua','idrogeno','ossigeno','carbonio','anidride']]}
+    {t:'È la parte più piccola di una sostanza che ne mantiene le proprietà/caratteristiche.',k:[['piu piccol','piccol','propriet','caratterist','unita base','parte minima']]},
+    {t:'È formata da atomi legati tra loro.',k:[['atom','particell','insieme di','unione di','gruppo di']]}
    ],
-   m:"La molecola è la più piccola parte di una sostanza che ne mantiene le proprietà ed è formata da atomi. Per esempio una molecola d'acqua è formata da 2 atomi di idrogeno e 1 atomo di ossigeno."},
+   m:"La molecola è la più piccola parte di una sostanza che ne mantiene le proprietà ed è formata da atomi legati tra loro."},
   {id:'op04',q:"Che differenza c'è tra una sostanza semplice e una sostanza composta?",r:'r-materia',
    rub:[
-    {t:'La sostanza semplice è formata da atomi dello stesso tipo (es. ferro, rame, argento, elio, ossigeno).',k:[['semplic'],['stesso tipo','ugual','ferro','rame','argento','elio','ossigeno']]},
-    {t:'La sostanza composta (composto) è formata da atomi di tipo diverso (es. acqua, anidride carbonica).',k:[['compost'],['divers','acqua','anidride']]}
+    {t:'La sostanza semplice è formata da atomi dello stesso tipo (uguali).',k:[['stesso tipo','ugual','un solo tipo','stessi atom','identic','unico tipo']]},
+    {t:'La sostanza composta è formata da atomi di tipo diverso.',k:[['divers','piu tipi','vario tipo','vari tipi','differenti','due o piu']]}
    ],
-   m:"Una sostanza semplice è formata da atomi dello stesso tipo (come ferro, rame o ossigeno), mentre una sostanza composta è formata da atomi di tipo diverso (come l'acqua e l'anidride carbonica)."},
+   m:"Una sostanza semplice è formata da atomi tutti dello stesso tipo (uguali), mentre una sostanza composta è formata da atomi di tipo diverso."},
   {id:'op05',q:'Come si comportano solidi, liquidi e aeriformi riguardo a forma e volume?',r:'r-stati',
    rub:[
-    {t:'I solidi hanno forma propria e volume proprio; i liquidi prendono la forma del recipiente ma hanno volume proprio.',k:[['solid','liquid'],['forma propria','volume proprio','recipiente']]},
-    {t:'Gli aeriformi non hanno né forma né volume propri e occupano tutto lo spazio.',k:[['aeriform','gas'],['ne forma','ne volume','nessuna forma','tutto lo spazio','non hanno']]}
+    {t:'I solidi hanno forma e volume propri; i liquidi hanno volume proprio ma prendono la forma del recipiente.',k:[['solid','liquid'],['forma','volum','recipiente','contenitor','fiss','propri','definit']]},
+    {t:'Gli aeriformi (gas) non hanno né forma né volume propri e occupano tutto lo spazio.',k:[['aeriform','gas'],['ne forma','ne volum','nessun','non hanno','tutto lo spazio','spazio','cambiano','variabil','espand']]}
    ],
-   m:"I solidi hanno forma propria e volume proprio. I liquidi non hanno forma propria, perché prendono la forma del recipiente, ma hanno volume proprio. Gli aeriformi non hanno né forma né volume propri e occupano tutto lo spazio disponibile."},
+   m:"I solidi hanno forma e volume propri. I liquidi hanno volume proprio ma prendono la forma del recipiente. Gli aeriformi non hanno né forma né volume propri e occupano tutto lo spazio disponibile."},
   {id:'op06',q:"Che differenza c'è tra forze di coesione e forze di adesione?",r:'r-forze',
    rub:[
-    {t:'Le forze di coesione tengono unite le particelle della stessa sostanza.',k:[['coesion'],['stessa sostanza','stesse','ugual']]},
-    {t:'Le forze di adesione agiscono tra particelle di sostanze diverse (es. liquido e parete del bicchiere).',k:[['adesion'],['divers','bicchiere']]}
+    {t:'Le forze di coesione tengono unite le particelle della stessa sostanza (uguali).',k:[['stessa sostanza','stesse','ugual','medesima','tra loro','stesso tipo','stesso corpo']]},
+    {t:'Le forze di adesione agiscono tra particelle di sostanze diverse.',k:[['divers','differenti','due sostanz','altre sostanz','bicchiere','recipiente','parete']]}
    ],
-   m:"Le forze di coesione tengono unite le particelle della stessa sostanza, mentre le forze di adesione agiscono tra particelle di sostanze diverse, per esempio tra un liquido e la parete del bicchiere."},
+   m:"Le forze di coesione tengono unite le particelle della stessa sostanza, mentre le forze di adesione agiscono tra particelle di sostanze diverse."},
   {id:'op07',q:"Che differenza c'è tra solidi cristallini e solidi amorfi?",r:'r-solidi',
    rub:[
-    {t:'I solidi cristallini (cristalli) hanno particelle ordinate (es. sale, diamante, quarzo).',k:[['cristall'],['ordinat','sale','diamante','quarzo']]},
-    {t:'I solidi amorfi ("senza forma") hanno particelle disordinate (es. vetro).',k:[['amorf'],['disordinat','senza forma','vetro']]}
+    {t:'I solidi cristallini hanno particelle ordinate (disposte in modo regolare).',k:[['ordinat','regolar','in ordine','precis','schema','reticol']]},
+    {t:'I solidi amorfi hanno particelle disordinate (senza ordine / «senza forma»).',k:[['disordinat','senza ordine','irregolar','senza forma','a caso','casuale','non ordinat']]}
    ],
-   m:"I solidi cristallini hanno particelle ordinate, come il sale, il diamante e il quarzo. I solidi amorfi ('senza forma') hanno invece particelle disordinate, come il vetro."},
+   m:"I solidi cristallini hanno particelle ordinate (come sale, diamante e quarzo), mentre i solidi amorfi hanno particelle disordinate (come il vetro)."},
   {id:'op08',q:"Che cos'è la capillarità?",r:'r-liquidi',
+   full:{any:[
+     [['tub','capillar','sottil','strett','canalic','piant','radic','fogli'],['sal','scend','livell','alz','abbass','spost','risal']],
+     [['liquid','acqua'],['sal','risal','scend'],['tub','sottil','strett','capillar','piant']]
+   ]},
    rub:[
-    {t:'In un tubo sottilissimo (capillare, meno di 1 mm) il liquido arriva a un livello diverso da quello intorno (la usano anche le piante).',k:[['tubo','capillar','sottil','1 mm','livello diverso','piante']]},
-    {t:"L'acqua sale perché vincono le forze di adesione; il mercurio scende perché vincono le forze di coesione.",k:[['acqua','mercurio'],['sale','scende','adesion','coesion']]}
+    {t:'Avviene in tubi o spazi molto sottili (capillari, o nelle piante).',k:[['tub','capillar','sottil','strett','1 mm','piant','fogli','radic']]},
+    {t:'Il liquido sale o scende arrivando a un livello diverso da quello intorno.',k:[['sal','risal','scend','livell','alz','abbass','adesion','coesion']]}
    ],
-   m:"La capillarità avviene in un tubo sottilissimo (capillare, meno di 1 mm), dove il liquido arriva a un livello diverso da quello intorno: l'acqua sale perché vincono le forze di adesione, mentre il mercurio scende perché vincono le forze di coesione. Le piante la usano per portare l'acqua alle foglie."},
+   m:"La capillarità è il fenomeno per cui in un tubo sottilissimo (capillare) un liquido sale o scende a un livello diverso da quello intorno (per esempio l'acqua sale nelle piante fino alle foglie)."},
   {id:'op09',q:"Che cos'è la viscosità?",r:'r-liquidi',
+   full:{any:[
+     [['resistenz','difficolt','attrit','ostacol','fatic','lent'],['scorr','fluir','muov','colar','spost']],
+     [['quanto','grado','misura'],['scorr','dens','lent','denso','fluido']]
+   ]},
    rub:[
-    {t:'È la resistenza che un fluido (liquido o aeriforme) oppone allo scorrimento.',k:[['resistenz','scorriment']]},
-    {t:'Esempio dalla meno viscosa alla più viscosa: acqua, olio, miele.',k:[['acqua','olio','miele']]}
+    {t:'È la resistenza (o difficoltà) opposta da un fluido.',k:[['resistenz','difficolt','attrit','fatic','lent','dens','oppon']]},
+    {t:'Riguarda lo scorrimento (quanto facilmente scorre un liquido o un fluido).',k:[['scorr','fluir','muov','colar','liquid','fluid','miele','olio']]}
    ],
-   m:"La viscosità è la resistenza che un fluido oppone allo scorrimento. Dalla sostanza meno viscosa alla più viscosa abbiamo per esempio acqua, olio e miele."},
+   m:"La viscosità è la resistenza che un fluido (liquido o aeriforme) oppone allo scorrimento (per esempio il miele è più viscoso dell'acqua)."},
   {id:'op10',q:"Che differenza c'è tra un gas e un vapore?",r:'r-aeriformi',
    rub:[
-    {t:'Il gas è aeriforme già a temperatura ambiente (es. ossigeno, metano, aria).',k:[['gas'],['temperatura ambiente','gia','ossigeno','metano','aria']]},
-    {t:'Il vapore viene da una sostanza che a temperatura ambiente è liquida (es. vapore acqueo, vapore di alcol).',k:[['vapor'],['liquid','acqueo','alcol']]}
+    {t:'Il gas è già aeriforme a temperatura ambiente.',k:[['ambient','sempre','gia','normalment','naturalment','ossigeno','metano','aria']]},
+    {t:'Il vapore viene da una sostanza che normalmente è liquida (che evapora o bolle).',k:[['liquid','evapor','boll','acqua','acqueo','alcol','scald','riscald']]}
    ],
-   m:"Un gas è una sostanza che è già allo stato aeriforme a temperatura ambiente (come ossigeno, metano e aria). Un vapore invece viene da una sostanza che a temperatura ambiente è liquida (come il vapore acqueo o il vapore di alcol)."},
+   m:"Un gas è già allo stato aeriforme a temperatura ambiente (come ossigeno e metano); un vapore invece si forma da una sostanza che a temperatura ambiente è liquida (come l'acqua)."},
   {id:'op11',q:"Che differenza c'è tra temperatura e calore?",r:'r-calore',
    rub:[
-    {t:"La temperatura indica lo stato termico (l'agitazione delle particelle) e si misura con il termometro in gradi Celsius (°C).",k:[['temperatur'],['agitazion','stato termico','termometro','celsius','°c','gradi']]},
-    {t:"Il calore è una forma di energia (energia termica) che passa dal corpo più caldo a quello più freddo e si misura in joule o calorie.",k:[['calor'],['energi','caldo','freddo','equilibrio','joule','calori']]}
+    {t:"La temperatura indica lo stato termico (quanto è caldo/freddo o quanto si agitano le particelle; si misura in °C).",k:[['stato termic','agitazion','moviment','veloc','quanto e cald','fredd','termometr','celsius','gradi','°c','livello']]},
+    {t:"Il calore è una forma di energia che passa/si trasferisce dal corpo più caldo al più freddo (si misura in joule o calorie).",k:[['energi','passa','trasfer','scambi','dal corpo piu cald','caldo a','caldo al','equilibrio','joule','calori']]}
    ],
-   m:"La temperatura indica lo stato termico di un corpo, cioè l'agitazione termica delle sue particelle, e si misura con il termometro in gradi Celsius (°C). Il calore invece è una forma di energia (energia termica) che passa dal corpo più caldo a quello più freddo e si misura in joule o calorie."},
+   m:"La temperatura indica lo stato termico di un corpo (l'agitazione delle particelle) e si misura in °C; il calore è una forma di energia che passa dal corpo più caldo a quello più freddo."},
   {id:'op12',q:"Che cos'è la dilatazione termica?",r:'r-dilatazione',
+   full:{any:[
+     [['scald','riscald','calor','temperatur','cald'],['aument','espand','allarg','ingrand','cresc','dilat','gonfi','volum','dimension','grand']],
+     [['volum','dimension','grandezza'],['aument','cresc','espand','allarg','cambia','diminuis']]
+   ]},
    rub:[
-    {t:'Quando un corpo viene scaldato le particelle si agitano di più e si allontanano: il corpo aumenta di volume (raffreddando diminuisce).',k:[['scald','aument','volume'],['particell','agit','allontan','diminuis','raffredd']]},
-    {t:'Avviene nei solidi (apparecchio di Gravesande), nei liquidi (termoscopio) ed è più evidente negli aeriformi.',k:[['solid','liquid','aeriform','gravesande','termoscopio','piu evidente','piu grande']]}
+    {t:'Avviene quando un corpo viene scaldato (o cambia temperatura).',k:[['scald','riscald','calor','temperatur','cald','raffredd','fredd']]},
+    {t:'Il corpo aumenta di volume / si espande (e raffreddandosi si restringe).',k:[['volum','espand','allarg','ingrand','aument','cresc','dilat','restring','diminuis']]}
    ],
-   m:"La dilatazione termica è l'aumento di volume di un corpo quando viene scaldato, perché le sue particelle si agitano di più e si allontanano (quando si raffredda il volume diminuisce). Avviene nei solidi, nei liquidi ed è più evidente negli aeriformi."},
+   m:"La dilatazione termica è l'aumento di volume di un corpo quando viene scaldato (le particelle si agitano e si allontanano); quando si raffredda, il volume diminuisce."},
   {id:'op13',q:"Perché il ghiaccio galleggia sull'acqua?",r:'r-dilatazione',
+   full:{any:[
+     [['meno dens','densita minor','densita piu bass','densita infer','minor densit','bassa densit','piu bassa densit','meno pesant','piu legger']],
+     [['aumenta di volum','aumenta il volum','espand','piu volum','maggiore volum','volume maggior'],['congel','ghiacc','solid','fredd','0','4']]
+   ]},
    rub:[
-    {t:"L'acqua è un caso speciale: raffreddandosi da 4 °C a 0 °C aumenta di volume.",k:[['4','0','aumenta di volume','aument','volume']]},
-    {t:"Per questo il ghiaccio è meno denso dell'acqua liquida e rimane in superficie.",k:[['meno dens','densit','superficie','galleggi']]}
+    {t:"Il ghiaccio è meno denso dell'acqua liquida (ha densità minore).",k:[['meno dens','densit','piu legger','meno pesant','gallegg']]},
+    {t:"Spiegazione chiara (basta la minor densità oppure l'aumento di volume quando l'acqua congela).",k:[['meno dens','densita minor','densita piu bass','volum','espand','4','0','superfici']]}
    ],
-   m:"L'acqua ha un comportamento speciale: raffreddandosi da 4 °C a 0 °C aumenta di volume. Per questo il ghiaccio è meno denso dell'acqua liquida e galleggia in superficie."},
+   m:"Il ghiaccio galleggia perché è meno denso dell'acqua liquida (quando l'acqua congela aumenta di volume)."},
   {id:'op14',q:'In quali tre modi si propaga il calore?',r:'r-propagazione',
+   full:[['conduzion'],['convezion'],['irraggiament','irradiament']],
    rub:[
-    {t:'Cita conduzione (nei solidi), convezione (nei fluidi) e irraggiamento (anche nel vuoto).',k:[['conduzion'],['convezion'],['irraggiament','irradiament']]},
-    {t:'Spiega come avviene almeno uno dei tre modi oppure fa un esempio (cucchiaio nella zuppa, acqua nella pentola, Sole).',k:[['solid','contatto','cucchiaio','fluid','moti convettivi','pentola','vuoto','radiazione','sole']]}
+    {t:'Cita almeno due modalità tra conduzione, convezione e irraggiamento.',k:{any:[
+      [['conduzion'],['convezion']],
+      [['conduzion'],['irraggiament','irradiament']],
+      [['convezion'],['irraggiament','irradiament']]
+    ]}},
+    {t:'Cita tutte e tre le modalità (conduzione, convezione, irraggiamento) oppure ne spiega una.',k:{any:[
+      [['conduzion'],['convezion'],['irraggiament','irradiament']],
+      [['solid','contatto','fluid','moti convettivi','vuoto','radiazion','sole']]
+    ]}}
    ],
-   m:"Il calore si propaga in tre modi: per conduzione nei solidi per contatto (cucchiaio di metallo nella zuppa calda), per convezione nei fluidi con i moti convettivi (acqua in una pentola sul fuoco) e per irraggiamento anche nel vuoto tramite la radiazione termica (calore del Sole sulla Terra)."},
+   m:"Il calore si propaga in tre modi: conduzione (nei solidi per contatto), convezione (nei fluidi con i moti convettivi) e irraggiamento (anche nel vuoto)."},
   {id:'op15',q:"Che cos'è la sosta termica nella curva di riscaldamento?",r:'r-curva',
    rub:[
-    {t:'È il tratto piatto durante un passaggio di stato in cui la temperatura resta costante anche se si continua a dare calore.',k:[['temperatura'],['costant','ferma','non sale','non cambia','piatto']]},
-    {t:"Per l'acqua avviene durante la fusione a 0 °C e durante l'ebollizione a 100 °C.",k:[['passaggio di stato','fusion','ebollizion','0','100']]}
+    {t:'Avviene durante un passaggio/cambiamento di stato (tratto piatto/orizzontale della curva).',k:[['passaggio di stato','cambiamento di stato','cambio di stato','cambia stato','cambia di stato','passaggio di fase','cambiamento di fase','cambio di fase','stato fisico','tratto piatt','orizzontal','piatt','fusion','ebollizion','trasform']]},
+    {t:'La temperatura rimane costante (non aumenta / non sale / non cambia) anche se si fornisce calore.',k:{any:[
+      [['temperatur','gradi','calor'],['costant','ferm','non sal','non aument','non cresc','non cambi','ugual','stess','stabil','fiss','invariat','non si alz','blocc','rimane tale','stazionari']],
+      [['costant','non aument','non sale','non cresc','non cambi','rimane ugual','resta ugual','resta ferm','rimane ferm','fissa','stabile']]
+    ]}}
    ],
-   m:"La sosta termica è il tratto orizzontale della curva di riscaldamento in cui, durante un passaggio di stato (per l'acqua a 0 °C nella fusione e a 100 °C nell'ebollizione), la temperatura resta costante anche se si continua a fornire calore."},
+   m:"La sosta termica è il tratto piatto (orizzontale) della curva in cui avviene un cambiamento di stato e la temperatura resta costante (non aumenta) anche se si continua a dare calore."},
   {id:'op16',q:"Che cos'è il calore latente?",r:'r-curva',
    rub:[
-    {t:'È il calore fornito durante un passaggio di stato ("latente" vuol dire "che sta nascosto").',k:[['passaggio di stato','nascosto','sosta']]},
-    {t:'Non fa salire la temperatura, ma serve ad allentare e rompere i legami tra le particelle.',k:[['non fa salire','temperatura','legam','allentar','romper']]}
+    {t:'È il calore fornito (o ceduto) durante un cambiamento/passaggio di stato (calore «nascosto»).',k:[['passaggio di stato','cambiamento di stato','cambio di stato','cambia stato','cambiamento di fase','passaggio di fase','nascost','sosta','fusion','ebollizion']]},
+    {t:'Non fa aumentare la temperatura ma serve a cambiare stato (allentare/rompere i legami tra le particelle).',k:[['non fa sal','non fa aument','non aument','non cambi','costant','legam','allentar','romper','spezz','stacc','cambiare stato','passaggio','cambiamento']]}
    ],
-   m:"Il calore latente ('che sta nascosto') è il calore fornito durante un passaggio di stato: non fa salire la temperatura, ma serve ad allentare e rompere i legami tra le particelle."}
+   m:"Il calore latente («nascosto») è il calore fornito durante un cambiamento di stato: non fa aumentare la temperatura, ma serve ad allentare e rompere i legami tra le particelle."}
 ];
 
 // ============================================================================
 // MOTORE DI GENERAZIONE CASUALE (STILE QUIZ PATENTE) E STATO APPLICAZIONE
 // ============================================================================
 (function(){
-const LS = 'scienzeA2_gen_v6';
+const LS = 'scienzeA2_gen_v7';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1095,7 +1126,7 @@ try {
     if(Array.isArray(raw.history)) S.history = raw.history.slice(0, 12);
     if(raw.quiz && raw.st){ S.quiz = raw.quiz; S.st = Object.assign(blankState(), raw.st); }
   } else {
-    const old = JSON.parse(localStorage.getItem('scienzeA2_gen_v5') || localStorage.getItem('scienzeA2_gen_v4') || localStorage.getItem('scienzeA2_gen_v3') || localStorage.getItem('scienzeA2_gen_v2') || 'null');
+    const old = JSON.parse(localStorage.getItem('scienzeA2_gen_v6') || localStorage.getItem('scienzeA2_gen_v5') || localStorage.getItem('scienzeA2_gen_v4') || localStorage.getItem('scienzeA2_gen_v3') || 'null');
     if(old && typeof old === 'object'){
       if(old.theme) S.theme = old.theme;
       if(old.mode === 'train' || old.mode === 'sim') S.mode = old.mode;
@@ -1370,9 +1401,15 @@ const itemMax = k => k.ex.t === 'open' ? k.it.rub.length : (k.it.pts || 1);
 const allChecked = () => keys('all').every(k => S.st.chk[k.key]);
 const exChecked = ei => keys(ei).every(k => S.st.chk[k.key]);
 const exScore = ei => keys(ei).reduce((s, k) => s + score(S.st, k), 0);
+const matchRule = (n, rule) => {
+  if(rule && rule.any) return rule.any.some(sub => matchRule(n, sub));
+  return rule.every(g => g.some(w => n.includes(w)));
+};
 const propose = (it, txt) => {
-  const n = norm(txt);
-  return it.rub.map(r => r.k.every(g => g.some(w => n.includes(w))));
+  const n = norm(txt).replace(/['’`]/g, ' ').replace(/\s+/g, ' ').trim();
+  if(n.length < 3) return it.rub.map(() => false);
+  if(it.full && matchRule(n, it.full)) return it.rub.map(() => true);
+  return it.rub.map(r => matchRule(n, r.k));
 };
 const touch = () => { if(!S.st.t0) S.st.t0 = Date.now(); };
 const isMiss = key => MISS && MISS.has(key);
