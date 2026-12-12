@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Scienze A2 · Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f5f9;--paper:#ffffff;--ink:#0f172a;--muted:#475569;--line:#dbe3ee;--soft:#f8fafc;
+  --c1:#2563eb;--c2:#059669;--c3:#d97706;--c4:#e11d48;--c5:#7c3aed;--c6:#0891b2;--c7:#4f46e5;--c8:#0f766e;
+  --ok:#15803d;--okbg:#ecfdf3;--ko:#dc2626;--kobg:#fef2f2;--sel:#2563eb;--selbg:#eff6ff;--hot:#fef3c7;
+  --shadow:0 2px 10px rgba(15,23,42,.05);
+  --fs:17px;
+  --font:"Atkinson Hyperlegible",Verdana,Tahoma,Arial,sans-serif;
+}
+:root[data-theme=dark]{
+  --bg:#0b1120;--paper:#151e31;--ink:#f1f5f9;--muted:#94a3b8;--line:#273449;--soft:#1b263b;
+  --c1:#60a5fa;--c2:#34d399;--c3:#fbbf24;--c4:#fb7185;--c5:#a78bfa;--c6:#22d3ee;--c7:#818cf8;--c8:#2dd4bf;
+  --ok:#4ade80;--okbg:#102a1d;--ko:#f87171;--kobg:#331519;--sel:#60a5fa;--selbg:#172b4d;--hot:#423310;
+  --shadow:0 2px 12px rgba(0,0,0,.32);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0b1120;--paper:#151e31;--ink:#f1f5f9;--muted:#94a3b8;--line:#273449;--soft:#1b263b;
+    --c1:#60a5fa;--c2:#34d399;--c3:#fbbf24;--c4:#fb7185;--c5:#a78bfa;--c6:#22d3ee;--c7:#818cf8;--c8:#2dd4bf;
+    --ok:#4ade80;--okbg:#102a1d;--ko:#f87171;--kobg:#331519;--sel:#60a5fa;--selbg:#172b4d;--hot:#423310;
+    --shadow:0 2px 12px rgba(0,0,0,.32);
+  }
+}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs);scroll-padding-top:78px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.5;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+em,i,cite{font-style:normal}
+b,strong{font-weight:700}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+.ico{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:middle}
+
+/* barra in alto essenziale */
+.top{position:sticky;top:0;z-index:25;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:920px;margin:0 auto;padding:8px max(3vw,12px);display:flex;align-items:center;gap:10px;justify-content:space-between}
+.tabs{display:inline-flex;padding:3px;gap:4px;border-radius:12px;background:var(--soft);border:1px solid var(--line)}
+.tab{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;color:var(--muted);border-radius:9px;padding:8px 16px;min-height:40px;font-weight:700;font-size:.92rem;transition:background .15s,color .15s,transform .1s}
+.tab:active{transform:scale(.97)}
+.tab[aria-selected=true]{background:var(--c1);color:#fff;box-shadow:0 2px 6px color-mix(in srgb,var(--c1) 35%,transparent)}
+.tab[data-view=appunti][aria-selected=true]{background:var(--c2);box-shadow:0 2px 6px color-mix(in srgb,var(--c2) 35%,transparent)}
+.btn-new{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:8px 14px;min-height:42px;font-weight:700;font-size:.9rem;color:#fff;background:linear-gradient(135deg,var(--c1),var(--c5));box-shadow:0 3px 10px color-mix(in srgb,var(--c1) 28%,transparent);transition:transform .1s,filter .15s;white-space:nowrap}
+.btn-new:active{transform:scale(.96)}
+
+/* contenitore principale */
+main{max-width:920px;margin:0 auto;padding:12px max(3vw,12px) 90px}
+
+/* card esercizi colorate */
+.ex{--ec:var(--c1);background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--ec);border-radius:16px;padding:14px 15px 12px;margin:0 0 14px;box-shadow:var(--shadow);scroll-margin-top:78px}
+.ex-h{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 6px}
+.ex-title{display:flex;align-items:center;gap:10px;min-width:0}
+.ex-ic{width:36px;height:36px;border-radius:10px;background:color-mix(in srgb,var(--ec) 14%,var(--paper));color:var(--ec);border:1px solid color-mix(in srgb,var(--ec) 28%,transparent);display:grid;place-items:center;flex:none}
+.ex-ic .ico{width:20px;height:20px}
+.ex-h h2{margin:0;font-size:1.05rem;line-height:1.25}
+.ex-num{display:block;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ec)}
+.pts{font-weight:700;border-radius:999px;padding:4px 10px;font-size:.8rem;white-space:nowrap;background:color-mix(in srgb,var(--ec) 12%,var(--paper));color:var(--ec);border:1px solid color-mix(in srgb,var(--ec) 30%,transparent)}
+.pts.done{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.instr{margin:2px 0 12px;font-size:.88rem;color:var(--muted)}
+
+/* singoli item */
+.it{border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:0 0 10px;background:var(--soft);scroll-margin-top:78px;transition:border-color .15s,background .15s}
+.it:last-of-type{margin-bottom:4px}
+.it.miss{border:2px dashed var(--c3);background:color-mix(in srgb,var(--c3) 6%,var(--paper))}
+.it.ok{border-color:var(--ok);background:var(--okbg)}
+.it.ko{border-color:var(--ko);background:var(--kobg)}
+.q{display:flex;gap:8px;align-items:flex-start}
+.q .n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:color-mix(in srgb,var(--ec) 15%,var(--paper));color:var(--ec);font-weight:700;font-size:.82rem;margin-top:1px}
+.q .tx{flex:1;line-height:1.5}
+.tf-row{display:flex;align-items:center;gap:12px}
+.tf-row .q{flex:1;align-items:flex-start}
+.tf-boxes{display:flex;gap:6px;flex:none}
+.tf-boxes .opt{width:42px;height:42px;min-height:42px;padding:0;border-radius:9px;font-size:1rem;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.opts.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:2px solid var(--line);background:var(--paper);border-radius:11px;padding:10px 14px;min-height:46px;font-weight:700;text-align:left;transition:border-color .12s,background .12s,transform .08s}
+.opt:active:not(:disabled){transform:scale(.98)}
+.opt[aria-pressed=true]{border-color:var(--ec);background:color-mix(in srgb,var(--ec) 13%,var(--paper));color:var(--ink);box-shadow:0 0 0 1px var(--ec)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.mc{display:grid;gap:8px}
+.mc .opt{justify-content:flex-start;width:100%;font-weight:400;padding:10px 12px}
+.mc .opt .ltr{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:7px;background:var(--soft);border:1px solid var(--line);font-weight:700;font-size:.85rem;color:var(--ec)}
+.mc .opt[aria-pressed=true] .ltr{background:var(--ec);border-color:var(--ec);color:#fff}
+.pick{display:inline-flex;gap:6px;vertical-align:middle;margin:3px 3px;flex-wrap:wrap}
+.pick .opt{padding:5px 12px;min-height:40px;border-radius:9px;font-size:.95rem}
+
+/* cloze drag & drop + select */
+.bank{display:flex;flex-wrap:wrap;gap:7px;padding:10px;border:2px dashed color-mix(in srgb,var(--ec) 40%,var(--line));border-radius:12px;margin:0 0 12px;background:color-mix(in srgb,var(--ec) 5%,var(--paper))}
+.chip{display:inline-flex;align-items:center;justify-content:center;border:2px solid color-mix(in srgb,var(--ec) 45%,var(--line));border-radius:10px;padding:7px 13px;min-height:40px;font-weight:700;font-size:.92rem;background:var(--paper);color:var(--ink);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .1s,border-color .12s,background .12s,opacity .15s}
+.chip:active:not(:disabled){cursor:grabbing;transform:scale(.96)}
+.chip.picked{border-color:var(--ec);background:var(--ec);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--ec) 35%,transparent)}
+.chip.used{opacity:.32;text-decoration:line-through;background:var(--soft);border-style:dashed;cursor:default;touch-action:auto}
+.cloze{line-height:2.45}
+.slot{display:inline-flex;align-items:center;justify-content:center;vertical-align:baseline;min-width:6.8em;padding:2px 10px;margin:0 3px;min-height:36px;border:0;border-bottom:2.5px dotted color-mix(in srgb,var(--ec) 65%,var(--muted));border-radius:8px 8px 3px 3px;background:color-mix(in srgb,var(--ec) 6%,var(--paper));color:var(--muted);font-weight:700;font-size:.95rem;letter-spacing:.04em;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .12s,border-color .12s,transform .1s}
+.slot.ready{background:color-mix(in srgb,var(--ec) 14%,var(--paper));border-bottom-style:solid;border-bottom-color:var(--ec)}
+.slot.over{background:color-mix(in srgb,var(--ec) 24%,var(--paper));border-bottom-style:solid;border-bottom-color:var(--ec);transform:scale(1.04)}
+.slot.filled{border:2px solid var(--ec);border-radius:9px;background:color-mix(in srgb,var(--ec) 14%,var(--paper));color:var(--ink);letter-spacing:0;cursor:grab;touch-action:none}
+.slot.miss{border-bottom-color:var(--c3);background:color-mix(in srgb,var(--c3) 14%,var(--paper))}
+.slot.ok{border:2px solid var(--ok);border-radius:9px;background:var(--okbg);color:var(--ok);letter-spacing:0;cursor:default}
+.slot.ko{border:2px solid var(--ko);border-radius:9px;background:var(--kobg);color:var(--ko);letter-spacing:0;cursor:default}
+.drag-ghost{position:fixed;left:0;top:0;z-index:999;pointer-events:none;padding:8px 14px;border-radius:10px;font-weight:700;font-size:.95rem;background:var(--c3);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.28);transform:translate(-50%,-50%) scale(1.06);white-space:nowrap}
+select{
+  appearance:none;-webkit-appearance:none;
+  border:2px solid var(--line);border-radius:11px;padding:8px 34px 8px 12px;min-height:46px;
+  background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+  font-size:max(16px,.95rem);font-weight:700;max-width:100%;cursor:pointer;
+}
+select.filled{border-color:var(--ec);background-color:color-mix(in srgb,var(--ec) 10%,var(--paper))}
+select.ok{border-color:var(--ok);background-color:var(--okbg);color:var(--ok)}
+select.ko{border-color:var(--ko);background-color:var(--kobg);color:var(--ko)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,13.5em);gap:10px 12px;align-items:center}
+.row select{width:100%}
+textarea{width:100%;min-height:6.5em;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:max(16px,1rem);line-height:1.5;margin-top:8px;resize:vertical}
+textarea:focus{border-color:var(--ec);outline:none}
+
+/* feedback e rimandi */
+.fb{margin:10px 0 0;padding:9px 11px;border-radius:10px;font-size:.9rem;background:var(--paper);border:1px solid var(--line)}
+.it.ok .fb{border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.it.ko .fb{border-color:color-mix(in srgb,var(--ko) 35%,transparent)}
+.fb .v{font-weight:700}
+.ok .fb .v,.vok{color:var(--ok);font-weight:700}
+.ko .fb .v,.vko{color:var(--ko);font-weight:700}
+.ref{display:inline-flex;align-items:center;gap:5px;border:1px solid color-mix(in srgb,var(--c1) 35%,transparent);background:var(--selbg);color:var(--sel);border-radius:999px;padding:4px 10px;font-size:.82rem;font-weight:700;text-decoration:none;margin-top:7px}
+.rub{margin:10px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+.rub p{margin:0 0 6px;font-size:.88rem}
+.rub label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:.92rem}
+.rub input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ok)}
+.model{margin:8px 0 0;padding:10px 12px;border-left:4px solid var(--ok);background:var(--okbg);border-radius:8px;font-size:.92rem}
+
+/* bottoni azione */
+.act{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:12px;padding:11px 16px;min-height:46px;font-weight:700;font-size:.94rem;transition:transform .08s,opacity .15s}
+.btn:active{transform:scale(.97)}
+.btn.primary{border-color:transparent;background:linear-gradient(135deg,var(--c1),var(--c5));color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--c1) 28%,transparent)}
+.btn.okbtn{border-color:transparent;background:linear-gradient(135deg,var(--c2),var(--c6));color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--c2) 28%,transparent)}
+.btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
+.warn{border:2px solid var(--c3);border-radius:14px;padding:12px 14px;margin:12px 0;background:color-mix(in srgb,var(--c3) 10%,var(--paper))}
+.warn p{margin:0 0 6px}
+
+/* scheda risultati */
+.res{background:var(--paper);border:2px solid var(--c1);border-radius:18px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.res-top{display:flex;align-items:center;gap:14px;margin:0 0 10px;flex-wrap:wrap}
+.res-medal{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--c1),var(--c6));color:#fff;display:grid;place-items:center;flex:none}
+.res-medal.good{background:linear-gradient(135deg,var(--c2),var(--c6))}
+.res-medal.mid{background:linear-gradient(135deg,var(--c3),var(--c1))}
+.res-medal.low{background:linear-gradient(135deg,var(--c4),var(--c3))}
+.res-medal .ico{width:28px;height:28px}
+.res .big{font-size:1.35rem;font-weight:700;line-height:1.2;margin:0}
+.res-sub{font-size:.88rem;color:var(--muted);margin:3px 0 0}
+.res table{max-width:540px;margin:12px 0}
+.res td:last-child,.res th:last-child{text-align:right;white-space:nowrap}
+
+/* grafico atomi */
+.atom-wrap{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.3fr);gap:12px;align-items:center;margin:8px 0 12px}
+.atom-tbl{margin:0;font-size:.88rem;border-radius:10px;overflow:hidden}
+.atom-tbl th{background:color-mix(in srgb,var(--c4) 13%,var(--paper));color:var(--ink)}
+.atom-tbl td:nth-child(2),.atom-tbl td:nth-child(3),.atom-tbl th:nth-child(2),.atom-tbl th:nth-child(3){text-align:right;white-space:nowrap}
+.atom-tbl td:first-child{font-weight:700}
+.atom-fig{margin:0;text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 6px 6px;background:var(--paper)}
+.atom-fig svg{width:100%;max-width:480px;height:auto;display:block;margin:0 auto}
+.atom-fig figcaption{font-size:.78rem;color:var(--muted);margin-top:4px}
+
+/* mini cruciverba mobile-friendly */
+.cw-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:6px 0}
+.cw-active-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--c7) 10%,var(--paper));border:1.5px solid color-mix(in srgb,var(--c7) 35%,var(--line));font-size:.88rem;min-height:46px}
+.cw-active-bar.idle{background:var(--soft);border-color:var(--line);color:var(--muted)}
+.cw-active-tx{flex:1;min-width:0;line-height:1.35}
+.cw-dir-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:var(--c7);color:#fff;font-weight:700;font-size:.78rem;margin-right:6px;vertical-align:middle}
+.cw-flip{flex:none;display:inline-flex;align-items:center;gap:4px;border:1px solid color-mix(in srgb,var(--c7) 40%,transparent);background:var(--paper);color:var(--c7);border-radius:9px;padding:5px 9px;min-height:34px;font-size:.78rem;font-weight:700}
+.cw-board-box{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:12px 8px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.cw-grid{display:grid;gap:3px;width:max-content;margin:0 auto}
+.cw-blk,.cw-cell{width:clamp(30px,calc((100vw - 68px) / var(--cw-cols, 10) - 3px),42px);height:clamp(30px,calc((100vw - 68px) / var(--cw-cols, 10) - 3px),42px)}
+.cw-blk{border-radius:4px;background:transparent}
+.cw-cell{position:relative;border:2px solid var(--ink);border-radius:6px;background:var(--paper);display:flex;align-items:center;justify-content:center}
+.cw-cell.cw-hi{background:color-mix(in srgb,var(--c7) 14%,var(--paper));border-color:var(--c7)}
+.cw-cell.cw-cur{box-shadow:0 0 0 3px var(--c7);z-index:2}
+.cw-cell.ok{border-color:var(--ok);background:var(--okbg)}
+.cw-cell.ko{border-color:var(--ko);background:var(--kobg)}
+.cw-cell.miss{border:2px dashed var(--c3)}
+.cw-num{position:absolute;top:1px;left:3px;font-size:10px;font-weight:700;line-height:1;color:var(--muted);pointer-events:none;user-select:none}
+.cw-in{width:100%;height:100%;border:0;background:transparent;text-align:center;text-transform:uppercase;font-weight:700;font-size:16px;line-height:1;padding:6px 0 0;caret-color:var(--c7);outline:none}
+.cw-in:disabled{cursor:default;color:var(--ink);opacity:1}
+.cw-clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.cw-grp h3{margin:0 0 6px;font-size:.9rem;color:var(--c7);border-bottom:2px solid color-mix(in srgb,var(--c7) 30%,var(--line));padding-bottom:4px;display:flex;align-items:center;gap:6px}
+.cw-clue{border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;margin:0 0 8px;background:var(--soft);cursor:pointer;transition:border-color .12s,background .12s}
+.cw-clue.cw-act{border-color:var(--c7);background:color-mix(in srgb,var(--c7) 10%,var(--paper))}
+.cw-clue.ok{border-color:var(--ok);background:var(--okbg)}
+.cw-clue.ko{border-color:var(--ko);background:var(--kobg)}
+.cw-clue.miss{border:2px dashed var(--c3)}
+.cw-clue-row{display:flex;gap:8px;align-items:flex-start}
+.cw-clue-n{font-weight:700;color:var(--c7);flex:none;min-width:1.4em}
+.cw-clue-tx{flex:1;min-width:0;font-size:.9rem;overflow-wrap:break-word}
+.cw-clue .fb{margin:8px 0 0 0}
+
+/* storico */
+.hist{margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);box-shadow:var(--shadow);font-size:.88rem}
+.hist h3{margin:0 0 8px;font-size:.94rem;display:flex;align-items:center;gap:6px}
+.hist-list{display:flex;flex-wrap:wrap;gap:6px}
+.hist-pill{padding:5px 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;font-size:.82rem}
+.hist-pill.good{border-color:var(--ok);color:var(--ok);background:var(--okbg)}
+.hist-pill.mid{border-color:var(--c3);color:var(--c3)}
+.hist-pill.low{border-color:var(--ko);color:var(--ko);background:var(--kobg)}
+
+/* sezione appunti */
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px clamp(14px,3vw,28px) 22px;margin:0 0 16px;box-shadow:var(--shadow)}
+.sh-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px;font-size:.84rem;color:var(--muted)}
+.sh-head b{color:var(--ink);font-size:1rem}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.toc a{flex:none;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--k,var(--c7));border-radius:10px;padding:7px 11px;font-size:.84rem;font-weight:700;box-shadow:var(--shadow)}
+.sec{--k:var(--c7);margin:0 0 18px;border-radius:8px;scroll-margin-top:78px}
+.sec h2{margin:0 0 8px;font-size:1.15rem;line-height:1.25;color:var(--k);border-left:6px solid var(--k);padding:2px 0 2px 10px}
+.sec h2 small{font-size:.75rem;color:var(--muted);font-weight:400;margin-left:6px}
+.sec h3{margin:12px 0 6px;font-size:1rem;color:var(--k)}
+.sec p{margin:0 0 8px}
+.k1{--k:var(--c1)}.k2{--k:var(--c2)}.k3{--k:var(--c3)}.k4{--k:var(--c4)}.k5{--k:var(--c5)}.k6{--k:var(--c6)}.k7{--k:var(--c7)}
+.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,40%{background:var(--hot);box-shadow:0 0 0 8px var(--hot)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.flash{animation:none;background:var(--hot)}}
+table{width:100%;border-collapse:collapse;margin:0 0 8px;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+thead th{background:color-mix(in srgb,var(--k,var(--c1)) 13%,var(--paper));color:var(--ink);font-size:.84rem}
+td.t{font-weight:700;color:var(--k);width:24%}
+.yes{font-weight:700;color:var(--ok)}.no{font-weight:700;color:var(--ko)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.box{border:1px solid var(--line);border-left:5px solid var(--k);border-radius:10px;padding:8px 11px;background:color-mix(in srgb,var(--k) 6%,var(--paper))}
+.box p:last-child{margin:0}
+.fig{margin:6px 0 10px;text-align:center}
+.fig svg{width:100%;max-width:580px;height:auto}
+.fig figcaption{font-size:.82rem;color:var(--muted);margin-top:4px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 8px}
+.duo .fig{margin:0}
+.duo.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.stackbox{display:grid;gap:6px}
+.facts{margin:0 0 8px;padding-left:20px}
+.facts li{margin:2px 0}
+.note{font-size:.84rem;color:var(--muted)}
+.scroll{overflow-x:auto}
+.back{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:30}
+.back .btn{box-shadow:0 6px 20px rgba(0,0,0,.25);border-radius:999px;padding:10px 18px}
+
+svg text{font-family:var(--font)}
+.svg-ink{fill:var(--ink)}.svg-muted{fill:var(--muted)}.svg-box{fill:var(--paper);stroke:var(--ink)}
+.svg-grid{stroke:var(--line);stroke-width:1}
+.svg-axis{stroke:var(--ink);stroke-width:2}
+.svg-red{stroke:var(--c4);fill:none}.svg-blue{stroke:var(--c1);fill:none}
+.svg-redf{fill:var(--c4)}.svg-bluef{fill:var(--c1)}
+.svg-guide{stroke:var(--c5);stroke-width:1.6;stroke-dasharray:5 4}
+.svg-dot{fill:var(--c5)}
+
+@media (max-width:720px){
+  .atom-wrap,.cw-clues{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  html{scroll-padding-top:64px}
+  .top-in{padding:8px 10px;gap:8px}
+  .tabs{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab{padding:8px 10px;min-height:42px;font-size:.9rem}
+  .btn-new{padding:8px 12px;min-height:44px;font-size:.88rem}
+  main{padding:10px 10px 84px}
+  .ex{padding:12px 12px 10px;border-radius:14px;margin-bottom:12px;scroll-margin-top:64px}
+  .it{padding:10px 11px;scroll-margin-top:64px}
+  .sec{scroll-margin-top:64px}
+  .row{grid-template-columns:minmax(0,1fr)}
+  .opts.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opts.grid3 .opt{padding:10px 6px;font-size:.9rem}
+  .act .btn{flex:1 1 100%}
+  .two,.duo,.duo.wide{grid-template-columns:minmax(0,1fr)}
+  table{font-size:.86rem}
+  .toc{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+  .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+  .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--muted);font-size:.8rem}
+  .stack td:empty{display:none}
+  td.t{width:auto}
+}
+
+@media print{
+  @page{size:A4;margin:10mm}
+  :root{--bg:#fff;--paper:#fff;--ink:#111;--muted:#444;--line:#9a9a9a;--soft:#f2f2f2;
+    --c1:#1d4ed8;--c2:#15803d;--c3:#c2410c;--c4:#b91c1c;--c5:#7e22ce;--c6:#0f766e;--c7:#4f46e5;--c8:#0f766e;--ok:#166534;--ko:#b42318}
+  html{font-size:10pt}
+  body{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.toc,.back,.ctrl,.act,.say,.hist,.cw-active-bar{display:none!important}
+  main{max-width:none;padding:0}
+  .sheet,.ex{border:0;border-radius:0;box-shadow:none;padding:0;margin:0 0 12px}
+  .sheet{break-after:page}
+  .sheet:last-child{break-after:auto}
+  .it,.box,.fig,.atom-wrap,.cw-wrap{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <nav class="tabs" role="tablist" aria-label="Sezioni">
+      <button class="tab" role="tab" id="tab-quiz" data-view="quiz" aria-selected="true">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Test</span>
+      </button>
+      <button class="tab" role="tab" id="tab-appunti" data-view="appunti" aria-selected="false">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Appunti</span>
+      </button>
+    </nav>
+    <button class="btn-new" id="newBtn" data-new="1">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      <span>Nuovo</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- SEZIONE 1: TEST -->
+<section id="view-quiz" class="view" aria-labelledby="tab-quiz"></section>
+
+<!-- SEZIONE 2: APPUNTI (3 PAGINE) -->
+<section id="view-appunti" class="view" aria-labelledby="tab-appunti" hidden>
+<nav class="toc" aria-label="Argomenti">
+  <a href="#r-materia" style="--k:var(--c1)">Materia</a>
+  <a href="#r-stati" style="--k:var(--c2)">Stati</a>
+  <a href="#r-liquidi" style="--k:var(--c2)">Liquidi e gas</a>
+  <a href="#r-calore" style="--k:var(--c3)">Calore e T</a>
+  <a href="#r-dilatazione" style="--k:var(--c3)">Dilatazione</a>
+  <a href="#r-propagazione" style="--k:var(--c4)">Propagazione</a>
+  <a href="#r-passaggi" style="--k:var(--c5)">Passaggi di stato</a>
+  <a href="#r-curva" style="--k:var(--c5)">Curva e latente</a>
+</nav>
+
+<!-- PAGINA 1 -->
+<article class="sheet">
+  <div class="sh-head"><b>Appunti definitivi · La materia e l'energia</b><span>Pag. 1 di 3</span></div>
+  <section class="sec k1" id="r-materia">
+    <h2>Che cos'è la materia? <small>capitolo 1</small></h2>
+    <table class="stack">
+      <thead><tr><th>Parola</th><th>Che cosa vuol dire</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Materia</td><td>Tutto ciò che ha una <b>massa</b> e occupa un <b>volume</b>. Anche l'<b>aria</b> è materia, anche se non si vede.</td></tr>
+        <tr><td class="t">Corpo (corpo fisico)</td><td>Una porzione definita di materia: un oggetto, un animale, una persona.</td></tr>
+        <tr><td class="t">Energia</td><td><b>Non è materia.</b> È la capacità di causare <b>cambiamenti</b> o produrre effetti sulla materia. Forme di energia: <b>luce</b>, <b>calore</b>, movimento. L'energia non si crea e non si distrugge: <b>si trasforma</b>.</td></tr>
+        <tr><td class="t">Particelle</td><td>Se dividiamo un corpo in parti sempre più piccole arriviamo alle <b>singole particelle</b> che lo formano. Le particelle sono <b>sempre in movimento</b>, anche nei solidi.</td></tr>
+        <tr><td class="t">Atomo</td><td>La particella fondamentale della materia. Atomo vuol dire "<b>indivisibile</b>", ma è formato da particelle più piccole: <b>elettroni, protoni e neutroni</b>. In natura ci sono <b>90 tipi</b> di atomi (ferro, ossigeno, idrogeno, carbonio...).</td></tr>
+        <tr><td class="t">Molecola</td><td>La <b>più piccola parte di una sostanza che ne mantiene le proprietà</b>. È formata da <b>atomi</b>. Acqua: <b>2 atomi di idrogeno + 1 atomo di ossigeno</b>. Anidride carbonica: <b>1 atomo di carbonio + 2 atomi di ossigeno</b>.</td></tr>
+        <tr><td class="t">Sostanza semplice</td><td>Formata da atomi <b>dello stesso tipo</b>. Esempi: ferro, argento, rame, elio, ossigeno.</td></tr>
+        <tr><td class="t">Sostanza composta (composto)</td><td>Formata da atomi <b>di tipo diverso</b>. Esempi: acqua, anidride carbonica.</td></tr>
+        <tr><td class="t">Vuoto</td><td>Uno spazio <b>senza particelle</b>. Attenzione: l'aria non è il vuoto, l'aria è materia.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="sec k2" id="r-stati">
+    <h2>Che aspetto ha la materia? Gli stati <small>capitolo 2</small></h2>
+    <p>Gli <b>stati di aggregazione</b> sono: <b>solido</b>, <b>liquido</b>, <b>aeriforme</b>. Esiste anche il <b>plasma</b>: una specie di gas con proprietà elettriche (Sole, stelle, fulmini, aurora boreale, plasmaball).</p>
+    <p id="r-forze">Lo stato di una sostanza dipende da due cose: l'<b>agitazione</b> (il movimento) delle particelle e le <b>forze di coesione</b>.</p>
+    <div class="two">
+      <div class="box"><p><b>Forze di coesione</b>: tengono unite le particelle della <b>stessa</b> sostanza.</p></div>
+      <div class="box"><p><b>Forze di adesione</b>: tra particelle di sostanze <b>diverse</b> (per esempio liquido e parete del bicchiere).</p></div>
+      <div class="box"><p><b>Livello macroscopico</b>: quello che vediamo con i sensi.</p></div>
+      <div class="box"><p><b>Livello microscopico</b>: le particelle, invisibili a occhio nudo.</p></div>
+    </div>
+    <div class="scroll">
+    <table class="stack">
+      <thead><tr><th></th><th>Solido</th><th>Liquido</th><th>Aeriforme</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Forma propria</td><td><span class="yes">SÌ</span></td><td><span class="no">NO</span>: prende la forma del recipiente</td><td><span class="no">NO</span>: occupa tutto lo spazio</td></tr>
+        <tr><td class="t">Volume proprio</td><td><span class="yes">SÌ</span></td><td><span class="yes">SÌ</span></td><td><span class="no">NO</span></td></tr>
+        <tr><td class="t">Si può comprimere?</td><td><span class="no">NO</span>: incomprimibile</td><td><span class="no">NO</span>: incomprimibile</td><td><span class="yes">SÌ</span>: comprimibile (e si espande)</td></tr>
+        <tr><td class="t">Particelle</td><td><b>molto vicine</b>, in <b>posizioni fisse</b>, fanno solo piccole oscillazioni</td><td>vicine, ma <b>scorrono</b> l'una sull'altra</td><td><b>molto lontane</b>, si muovono veloci in tutte le direzioni; tra loro c'è il <b>vuoto</b></td></tr>
+        <tr><td class="t">Forze di coesione</td><td>molto intense</td><td>meno intense</td><td>molto deboli</td></tr>
+        <tr><td class="t">Esempi</td><td>sasso, ferro, ghiaccio</td><td>acqua, olio</td><td>aria, ossigeno, vapore</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="two" id="r-solidi">
+      <div class="box"><p><b>Solidi cristallini</b> (cristalli): particelle <b>ordinate</b>. Esempi: <b>sale, diamante, quarzo</b>.</p></div>
+      <div class="box"><p><b>Solidi amorfi</b>: particelle <b>disordinate</b>. Esempio: <b>vetro</b>. Amorfo vuol dire "senza forma".</p></div>
+    </div>
+  </section>
+</article>
+
+<!-- PAGINA 2 -->
+<article class="sheet">
+  <div class="sh-head"><b>Appunti definitivi · La materia e l'energia</b><span>Pag. 2 di 3</span></div>
+  <section class="sec k2" id="r-liquidi">
+    <h2>Proprietà dei liquidi <small>capitolo 2</small></h2>
+    <table class="stack">
+      <thead><tr><th>Parola</th><th>Che cosa vuol dire</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Superficie dei liquidi</td><td>È sempre <b>piatta e orizzontale</b>, per la <b>forza di gravità</b>.</td></tr>
+        <tr><td class="t">Vasi comunicanti</td><td>Recipienti collegati tra loro: il liquido arriva allo <b>stesso livello</b> in tutti, anche se hanno forme diverse.</td></tr>
+        <tr><td class="t">Capillarità</td><td>In un tubo sottilissimo (<b>capillare</b>, meno di 1 mm) il liquido arriva a un <b>livello diverso</b> da quello intorno. L'<b>acqua sale</b>: vincono le forze di <b>adesione</b>. Il <b>mercurio scende</b>: vincono le forze di <b>coesione</b>. Più il tubo è <b>sottile</b>, più si vede. Le <b>piante</b> la usano per portare l'acqua alle foglie.</td></tr>
+        <tr><td class="t">Viscosità</td><td>La <b>resistenza</b> che un <b>fluido</b> oppone allo <b>scorrimento</b>. Dalla meno viscosa alla più viscosa: <b>acqua, olio, miele</b>. Fluido = liquido o aeriforme.</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="sec k2" id="r-aeriformi">
+    <h2>Proprietà degli aeriformi <small>capitolo 2</small></h2>
+    <table class="stack">
+      <thead><tr><th>Parola</th><th>Che cosa vuol dire</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Gas e vapore</td><td><b>Gas</b>: è aeriforme già <b>a temperatura ambiente</b> (<b>ossigeno, metano</b>, aria). <b>Vapore</b>: viene da una sostanza che <b>a temperatura ambiente è liquida</b> (<b>vapore acqueo</b>, vapore di alcol).</td></tr>
+        <tr><td class="t">Resistenza dell'aria</td><td>Gli aeriformi hanno una <b>bassa viscosità</b>, ma <b>oppongono resistenza</b> al passaggio dei corpi.</td></tr>
+        <tr><td class="t">Diffusione</td><td>Le particelle si distribuiscono da sole fino a occupare <b>tutto lo spazio disponibile</b>. È tipica degli <b>aeriformi e dei liquidi</b>; raramente avviene nei solidi (bronzo).</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="sec k3" id="r-calore">
+    <h2>Che cosa sono calore e temperatura? <small>capitolo 3</small></h2>
+    <table class="stack">
+      <thead><tr><th></th><th>Temperatura</th><th>Calore</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Che cos'è</td><td>Indica lo <b>stato termico</b> di un corpo, cioè l'<b>agitazione termica</b> delle sue particelle.</td><td>È una <b>forma di energia</b>: l'<b>energia termica</b>.</td></tr>
+        <tr><td class="t">Da ricordare</td><td>Più è alta la temperatura, <b>più veloci</b> si muovono le particelle.</td><td>Passa sempre <b>dal corpo più caldo a quello più freddo</b>, finché hanno la stessa temperatura: l'<b>equilibrio termico</b>.</td></tr>
+        <tr><td class="t">Come si misura</td><td>con il <b>termometro</b>, in <b>gradi Celsius (°C)</b></td><td>in <b>joule (J)</b> nel Sistema Internazionale, kJ; oppure in <b>calorie (cal)</b>, kcal</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="sec k3" id="r-dilatazione">
+    <h3>La dilatazione termica</h3>
+    <p>Quando un corpo viene <b>scaldato</b>, le sue particelle si agitano di più e si allontanano: il corpo <b>aumenta di volume</b>. Questo si chiama <b>dilatazione termica</b>. Quando si <b>raffredda</b>, il volume <b>diminuisce</b>. Dipende dalla temperatura e dal tipo di materiale.</p>
+    <table class="stack">
+      <thead><tr><th>Dove</th><th>Che cosa succede</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Solidi</td><td>Si dilatano: lo dimostra l'<b>apparecchio di Gravesande</b>.</td></tr>
+        <tr><td class="t">Liquidi</td><td>Il volume <b>aumenta</b> scaldando e <b>diminuisce</b> raffreddando (<b>termoscopio</b>).</td></tr>
+        <tr><td class="t">Aeriformi</td><td>La dilatazione è <b>più evidente</b> (più grande) nei gas e nei vapori.</td></tr>
+        <tr><td class="t">Acqua: caso speciale</td><td>Raffreddandosi <b>da 4 °C a 0 °C aumenta di volume</b>. Per questo il <b>ghiaccio è meno denso</b> dell'acqua e <b>galleggia</b> (rimane in superficie).</td></tr>
+      </tbody>
+    </table>
+  </section>
+  <section class="sec k3" id="r-misura">
+    <h3>Come si misurano temperatura e calore</h3>
+    <div class="two">
+      <div class="box"><p><b>Termometro</b>: <b>bulbo</b>, <b>capillare</b>, <b>scala graduata</b>. Molti termometri sfruttano la <b>dilatazione termica</b> di un liquido. Serve perché i <b>sensi ci ingannano</b>.</p></div>
+      <div class="box"><p><b>Scala Celsius</b> (Anders Celsius, svedese), è una scala <b>centigrada</b>: <b>0 °C</b> = fusione del ghiaccio, <b>100 °C</b> = ebollizione dell'acqua.</p></div>
+      <div class="box"><p><b>Joule (J)</b>: unità del calore nel <b>Sistema Internazionale</b>.</p></div>
+      <div class="box"><p><b>Caloria (cal)</b>: calore che serve per scaldare di <b>1 °C</b> (da 14,5 a 15,5 °C) <b>1 grammo di acqua distillata</b>. 1 kcal = 1000 cal. 1 cal = 4,184 J.</p></div>
+    </div>
+  </section>
+</article>
+
+<!-- PAGINA 3 -->
+<article class="sheet">
+  <div class="sh-head"><b>Appunti definitivi · La materia e l'energia</b><span>Pag. 3 di 3</span></div>
+  <section class="sec k4" id="r-propagazione">
+    <h2>Come si propaga il calore? <small>capitolo 4</small></h2>
+    <p>Il calore passa sempre <b>dal corpo più caldo a quello più freddo</b>, fino all'<b>equilibrio termico</b>. Si propaga in <b>tre modi</b>:</p>
+    <table class="stack">
+      <thead><tr><th>Modo</th><th>Dove</th><th>Come</th><th>Esempio</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Conduzione</td><td>nei <b>solidi</b></td><td>per <b>contatto</b>, <b>senza spostamento di materia</b>: le particelle calde urtano quelle vicine</td><td>cucchiaio di metallo nella zuppa calda</td></tr>
+        <tr><td class="t">Convezione</td><td>nei <b>fluidi</b> (liquidi e aeriformi)</td><td><b>con spostamento di materia</b>: il fluido caldo è meno denso e <b>sale</b>, quello freddo è più denso e <b>scende</b>. Si formano i <b>moti convettivi</b></td><td>acqua in una pentola sul fuoco</td></tr>
+        <tr><td class="t">Irraggiamento</td><td>anche nel <b>vuoto</b></td><td>senza contatto e senza spostamento di materia, con la <b>radiazione termica</b>, emessa da <b>tutti i corpi</b></td><td>il calore del <b>Sole</b> che arriva sulla Terra</td></tr>
+      </tbody>
+    </table>
+    <div class="two">
+      <div class="box"><p><b>Conduttori termici</b>: fanno passare il calore rapidamente. I <b>metalli</b> (acciaio, rame, ferro).</p></div>
+      <div class="box"><p><b>Isolanti termici</b>: non fanno passare facilmente il calore. <b>Plastica, legno, vetro, lana</b>.</p></div>
+    </div>
+  </section>
+  <section class="sec k5" id="r-passaggi">
+    <h2>I passaggi di stato <small>capitolo 4</small></h2>
+    <p>Sono <b>sei</b>. Per passare da uno stato all'altro <b>si fornisce calore</b> (freccia rossa, continua) oppure <b>si toglie calore</b> (freccia blu, tratteggiata).</p>
+    <div class="duo wide">
+    <figure class="fig">
+      <svg viewBox="0 0 640 355" role="img" aria-label="Schema dei sei passaggi di stato tra solido, liquido e aeriforme">
+        <defs>
+          <marker id="mr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="svg-redf"/></marker>
+          <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="svg-bluef"/></marker>
+        </defs>
+        <rect x="240" y="22" width="160" height="50" rx="8" class="svg-box" stroke-width="2"/>
+        <text x="320" y="55" text-anchor="middle" font-size="22" font-weight="700" class="svg-ink">AERIFORME</text>
+        <rect x="20" y="278" width="150" height="50" rx="8" class="svg-box" stroke-width="2"/>
+        <text x="95" y="311" text-anchor="middle" font-size="22" font-weight="700" class="svg-ink">SOLIDO</text>
+        <rect x="470" y="278" width="150" height="50" rx="8" class="svg-box" stroke-width="2"/>
+        <text x="545" y="311" text-anchor="middle" font-size="22" font-weight="700" class="svg-ink">LIQUIDO</text>
+        <line x1="176" y1="316" x2="464" y2="316" class="svg-red" stroke-width="3" marker-end="url(#mr)"/>
+        <line x1="464" y1="292" x2="176" y2="292" class="svg-blue" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#mb)"/>
+        <line x1="515" y1="252" x2="363" y2="79" class="svg-red" stroke-width="3" marker-end="url(#mr)"/>
+        <line x1="346" y1="93" x2="498" y2="267" class="svg-blue" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#mb)"/>
+        <line x1="125" y1="252" x2="277" y2="79" class="svg-red" stroke-width="3" marker-end="url(#mr)"/>
+        <line x1="294" y1="93" x2="142" y2="267" class="svg-blue" stroke-width="3" stroke-dasharray="8 5" marker-end="url(#mb)"/>
+        <text x="320" y="348" text-anchor="middle" font-size="21" font-weight="700" class="svg-redf">fusione</text>
+        <text x="320" y="279" text-anchor="middle" font-size="21" font-weight="700" class="svg-bluef">solidificazione</text>
+        <text x="450" y="152" font-size="21" font-weight="700" class="svg-redf">vaporizzazione</text>
+        <text x="398" y="174" text-anchor="end" font-size="21" font-weight="700" class="svg-bluef">condensazione</text>
+        <text x="190" y="152" text-anchor="end" font-size="21" font-weight="700" class="svg-redf">sublimazione</text>
+        <text x="216" y="214" font-size="21" font-weight="700" class="svg-bluef">brinamento</text>
+      </svg>
+      <figcaption>Rossa continua = si fornisce calore. Blu tratteggiata = si toglie calore.</figcaption>
+    </figure>
+    <table class="stack">
+      <thead><tr><th>Passaggio</th><th>Da → a</th><th>Calore</th></tr></thead>
+      <tbody>
+        <tr><td class="t">Fusione</td><td>solido → liquido</td><td>si fornisce</td></tr>
+        <tr><td class="t">Solidificazione</td><td>liquido → solido</td><td>si toglie</td></tr>
+        <tr><td class="t">Vaporizzazione</td><td>liquido → aeriforme</td><td>si fornisce</td></tr>
+        <tr><td class="t">Condensazione</td><td>aeriforme → liquido</td><td>si toglie</td></tr>
+        <tr><td class="t">Sublimazione</td><td>solido → aeriforme (diretto)</td><td>si fornisce</td></tr>
+        <tr><td class="t">Brinamento</td><td>aeriforme → solido (diretto)</td><td>si toglie</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <ul class="facts">
+      <li><b>Punto di fusione</b> = <b>punto di solidificazione</b>: è la stessa temperatura e dipende dalla sostanza (acqua 0 °C, vetro 1700 °C).</li>
+      <li><b>Vaporizzazione</b> = <b>ebollizione</b> (a una temperatura precisa, il <b>punto di ebollizione</b>: acqua 100 °C) + <b>evaporazione</b> (anche a temperature più basse).</li>
+    </ul>
+  </section>
+  <section class="sec k5" id="r-curva">
+    <h3>Curva di riscaldamento, soste termiche e calore latente</h3>
+    <div class="duo wide">
+    <figure class="fig">
+      <svg viewBox="0 0 560 230" role="img" aria-label="Curva di riscaldamento del ghiaccio con due tratti orizzontali a 0 e a 100 gradi">
+        <line x1="70" y1="205" x2="545" y2="205" class="svg-axis"/>
+        <line x1="70" y1="205" x2="70" y2="12" class="svg-axis"/>
+        <text x="80" y="22" font-size="18" class="svg-ink">temperatura</text>
+        <text x="545" y="226" text-anchor="end" font-size="18" class="svg-ink">tempo</text>
+        <text x="62" y="171" text-anchor="end" font-size="18" font-weight="700" class="svg-ink">0 °C</text>
+        <text x="62" y="61" text-anchor="end" font-size="18" font-weight="700" class="svg-ink">100 °C</text>
+        <line x1="70" y1="165" x2="250" y2="165" class="svg-grid" stroke-dasharray="3 4"/>
+        <line x1="70" y1="55" x2="470" y2="55" class="svg-grid" stroke-dasharray="3 4"/>
+        <polyline points="75,195 130,165 250,165 320,55 470,55 530,24" class="svg-red" stroke-width="4" stroke-linejoin="round"/>
+        <text x="112" y="197" font-size="20" font-weight="700" class="svg-ink">a</text>
+        <text x="190" y="156" text-anchor="middle" font-size="20" font-weight="700" class="svg-ink">b</text>
+        <text x="296" y="122" font-size="20" font-weight="700" class="svg-ink">c</text>
+        <text x="395" y="46" text-anchor="middle" font-size="20" font-weight="700" class="svg-ink">d</text>
+      </svg>
+    </figure>
+    <div class="stackbox">
+      <div class="box"><p><b>a</b> il ghiaccio si scalda · <b>b</b> fusione a 0 °C: sosta termica · <b>c</b> l'acqua si scalda · <b>d</b> ebollizione a 100 °C: sosta termica.</p></div>
+      <div class="box"><p><b>Sosta termica</b>: durante un passaggio di stato la <b>temperatura resta costante</b>, anche se si continua a dare calore.</p></div>
+      <div class="box"><p><b>Calore latente</b>: il calore dato durante il passaggio di stato. <b>Non fa salire la temperatura</b>: serve ad <b>allentare e rompere i legami</b> tra le particelle. Latente vuol dire "che sta nascosto".</p></div>
+    </div>
+    </div>
+  </section>
+</article>
+</section>
+</main>
+<div class="back" id="back" hidden><button class="btn primary" id="backBtn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Torna al test</span></button></div>
+
+<script>
+// ============================================================================
+// BANCA DATI DOMANDE — RIGOROSAMENTE SOLO DAGLI APPUNTI DEFINITIVI (PAG. 1, 2, 3)
+// ============================================================================
+const REFS = {
+  'r-materia': "pag. 1 · Che cos'è la materia?",
+  'r-stati': 'pag. 1 · Gli stati della materia',
+  'r-forze': 'pag. 1 · Coesione, adesione, livelli',
+  'r-solidi': 'pag. 1 · Solidi cristallini e amorfi',
+  'r-liquidi': 'pag. 2 · Proprietà dei liquidi',
+  'r-aeriformi': 'pag. 2 · Proprietà degli aeriformi',
+  'r-calore': 'pag. 2 · Calore e temperatura',
+  'r-dilatazione': 'pag. 2 · La dilatazione termica',
+  'r-misura': 'pag. 2 · Termometro e unità di misura',
+  'r-propagazione': 'pag. 3 · Come si propaga il calore',
+  'r-passaggi': 'pag. 3 · I passaggi di stato',
+  'r-curva': 'pag. 3 · Curva di riscaldamento e calore latente'
+};
+
+const SIX = ['brinamento','condensazione','fusione','solidificazione','sublimazione','vaporizzazione'];
+
+// 1. VERO O FALSO (26 domande, tutte verificate su pag. 1-3)
+const BANK_TF = [
+  {id:'tf01',q:"L'aria è materia, anche se non si vede.",a:'V',e:"L'aria ha una massa e occupa un volume, quindi è materia.",r:'r-materia'},
+  {id:'tf02',q:'La luce e il calore sono forme di materia.',a:'F',e:"Luce e calore sono forme di energia, non sono materia.",r:'r-materia'},
+  {id:'tf03',q:"L'energia non si crea e non si distrugge, ma si trasforma.",a:'V',e:"Negli appunti: l'energia non si crea e non si distrugge: si trasforma.",r:'r-materia'},
+  {id:'tf04',q:'Nei solidi le particelle sono completamente ferme.',a:'F',e:'Le particelle sono sempre in movimento, anche nei solidi (fanno piccole oscillazioni).',r:'r-materia'},
+  {id:'tf05',q:"L'atomo è formato da particelle più piccole: elettroni, protoni e neutroni.",a:'V',e:'Atomo vuol dire "indivisibile", ma è formato da elettroni, protoni e neutroni.',r:'r-materia'},
+  {id:'tf06',q:'Le sostanze semplici sono formate da atomi di tipo diverso.',a:'F',e:'Le sostanze semplici sono formate da atomi dello stesso tipo; quelle con atomi diversi sono i composti.',r:'r-materia'},
+  {id:'tf07',q:"Il vuoto è uno spazio senza particelle, quindi l'aria non è il vuoto.",a:'V',e:"L'aria è materia: dove non ci sono particelle c'è il vuoto.",r:'r-materia'},
+  {id:'tf08',q:'Una molecola di acqua è formata da 2 atomi di idrogeno e 1 atomo di ossigeno.',a:'V',e:"Acqua: 2 atomi di idrogeno + 1 atomo di ossigeno.",r:'r-materia'},
+  {id:'tf09',q:'I liquidi hanno una forma propria.',a:'F',e:'I liquidi non hanno forma propria: prendono la forma del recipiente.',r:'r-stati'},
+  {id:'tf10',q:'Sia i solidi sia i liquidi sono incomprimibili.',a:'V',e:'Solo gli aeriformi si possono comprimere; solidi e liquidi sono incomprimibili.',r:'r-stati'},
+  {id:'tf11',q:'Negli aeriformi le forze di coesione sono molto intense.',a:'F',e:'Negli aeriformi le forze di coesione sono molto deboli (sono molto intense nei solidi).',r:'r-stati'},
+  {id:'tf12',q:'Il vetro è un solido cristallino con particelle ordinate.',a:'F',e:'Il vetro è un solido amorfo (particelle disordinate). Cristallini sono sale, diamante e quarzo.',r:'r-solidi'},
+  {id:'tf13',q:'Il livello microscopico riguarda le particelle, invisibili a occhio nudo.',a:'V',e:'Il livello macroscopico è quello che vediamo con i sensi; il microscopico riguarda le particelle.',r:'r-forze'},
+  {id:'tf14',q:'La superficie dei liquidi è sempre piatta e orizzontale per la forza di gravità.',a:'V',e:'Negli appunti: la superficie dei liquidi è sempre piatta e orizzontale, per la forza di gravità.',r:'r-liquidi'},
+  {id:'tf15',q:'Nei vasi comunicanti il liquido arriva allo stesso livello anche se i recipienti hanno forme diverse.',a:'V',e:'Nei recipienti collegati tra loro il liquido arriva sempre allo stesso livello.',r:'r-liquidi'},
+  {id:'tf16',q:'In un tubo capillare il mercurio sale perché vincono le forze di adesione.',a:'F',e:"Nel capillare l'acqua sale (adesione), mentre il mercurio scende (vincono le forze di coesione).",r:'r-liquidi'},
+  {id:'tf17',q:'La diffusione è la proprietà per cui le particelle occupano tutto lo spazio disponibile.',a:'V',e:'È tipica degli aeriformi e dei liquidi; raramente avviene nei solidi (bronzo).',r:'r-aeriformi'},
+  {id:'tf18',q:'Il calore passa sempre dal corpo più freddo a quello più caldo.',a:'F',e:'Il calore passa sempre dal corpo più caldo a quello più freddo, fino all’equilibrio termico.',r:'r-calore'},
+  {id:'tf19',q:'Più è alta la temperatura di un corpo, più veloci si muovono le sue particelle.',a:'V',e:"La temperatura indica l'agitazione termica delle particelle.",r:'r-calore'},
+  {id:'tf20',q:"Il ghiaccio è più denso dell'acqua e quindi va a fondo.",a:'F',e:"Raffreddandosi da 4 °C a 0 °C l'acqua aumenta di volume: il ghiaccio è meno denso e galleggia.",r:'r-dilatazione'},
+  {id:'tf21',q:'La dilatazione termica è più evidente negli aeriformi (gas e vapori).',a:'V',e:'Negli aeriformi la dilatazione è più grande rispetto a solidi e liquidi.',r:'r-dilatazione'},
+  {id:'tf22',q:'La plastica, il legno, il vetro e la lana sono buoni conduttori termici.',a:'F',e:'Plastica, legno, vetro e lana sono isolanti termici; i buoni conduttori sono i metalli.',r:'r-propagazione'},
+  {id:'tf23',q:"L'irraggiamento avviene anche nel vuoto, senza contatto e senza spostamento di materia.",a:'V',e:'Avviene tramite la radiazione termica, come il calore del Sole che arriva sulla Terra.',r:'r-propagazione'},
+  {id:'tf24',q:'Il punto di fusione e il punto di solidificazione di una stessa sostanza sono la stessa temperatura.',a:'V',e:'Punto di fusione = punto di solidificazione (per esempio 0 °C per l’acqua).',r:'r-passaggi'},
+  {id:'tf25',q:'Durante una sosta termica la temperatura continua a salire rapidamente.',a:'F',e:'Durante un passaggio di stato (sosta termica) la temperatura resta costante.',r:'r-curva'},
+  {id:'tf26',q:'Il calore latente non fa salire la temperatura, ma serve ad allentare e rompere i legami tra le particelle.',a:'V',e:'Latente vuol dire "che sta nascosto": serve al passaggio di stato, non a scaldare.',r:'r-curva'}
+];
+
+// 2. SCEGLI LA PAROLA CORRETTA (22 domande, ordine dei bottoni mescolato in fase di generazione)
+const BANK_PICK = [
+  {id:'pk01',q:'Una porzione definita di materia (un oggetto, un animale, una persona) si chiama {corpo fisico|vuoto}.',a:0,e:'Il corpo fisico è una porzione definita di materia; il vuoto è uno spazio senza particelle.',r:'r-materia'},
+  {id:'pk02',q:'In natura esistono circa {90|900} tipi di atomi.',a:0,e:'In natura ci sono 90 tipi di atomi (ferro, ossigeno, idrogeno, carbonio...).',r:'r-materia'},
+  {id:'pk03',q:'Il ferro, formato da atomi dello stesso tipo, è una sostanza {semplice|composta}.',a:0,e:'Sostanza semplice: atomi dello stesso tipo (ferro, argento, rame, elio, ossigeno).',r:'r-materia'},
+  {id:'pk04',q:"L'anidride carbonica, formata da carbonio e ossigeno, è una sostanza {composta|semplice}.",a:0,e:'Le sostanze composte sono formate da atomi di tipo diverso.',r:'r-materia'},
+  {id:'pk05',q:'Le forze che tengono unite le particelle della stessa sostanza si chiamano forze di {coesione|adesione}.',a:0,e:'Coesione = stessa sostanza. Adesione = sostanze diverse.',r:'r-forze'},
+  {id:'pk06',q:'Le forze tra particelle di sostanze diverse (come liquido e bicchiere) sono forze di {adesione|coesione}.',a:0,e:'Adesione = sostanze diverse. Coesione = stessa sostanza.',r:'r-forze'},
+  {id:'pk07',q:'Quello che osserviamo con i nostri sensi è il livello {macroscopico|microscopico}.',a:0,e:'Macroscopico = quello che vediamo con i sensi; microscopico = le particelle.',r:'r-forze'},
+  {id:'pk08',q:'Nei solidi le particelle sono {molto vicine|molto lontane} e occupano posizioni fisse.',a:0,e:'Nei solidi sono molto vicine; negli aeriformi sono molto lontane.',r:'r-stati'},
+  {id:'pk09',q:'Gli aeriformi sono {comprimibili|incomprimibili} e si espandono occupando tutto lo spazio.',a:0,e:'Solidi e liquidi sono incomprimibili; gli aeriformi sono comprimibili.',r:'r-stati'},
+  {id:'pk10',q:'Il diamante e il quarzo, che hanno particelle ordinate, sono solidi {cristallini|amorfi}.',a:0,e:'Cristallini = particelle ordinate (sale, diamante, quarzo). Amorfi = disordinate (vetro).',r:'r-solidi'},
+  {id:'pk11',q:'Il vetro, le cui particelle sono disordinate, è un solido {amorfo|cristallino}.',a:0,e:'Amorfo vuol dire "senza forma": esempio tipico è il vetro.',r:'r-solidi'},
+  {id:'pk12',q:'La resistenza che un fluido oppone allo scorrimento si chiama {viscosità|diffusione}.',a:0,e:'La viscosità è la resistenza allo scorrimento (acqua < olio < miele).',r:'r-liquidi'},
+  {id:'pk13',q:'In un tubo capillare l’acqua {sale|scende} perché vincono le forze di adesione.',a:0,e:"L'acqua sale (adesione); il mercurio scende (coesione).",r:'r-liquidi'},
+  {id:'pk14',q:"L'ossigeno, che è già aeriforme a temperatura ambiente, è un {gas|vapore}.",a:0,e:'Gas = aeriforme già a temperatura ambiente. Vapore = viene da un liquido.',r:'r-aeriformi'},
+  {id:'pk15',q:'Il vapore acqueo viene da una sostanza che a temperatura ambiente è {liquida|aeriforme}.',a:0,e:'Il vapore viene da una sostanza liquida a temperatura ambiente (acqua, alcol).',r:'r-aeriformi'},
+  {id:'pk16',q:'Quando un corpo viene scaldato il suo volume {aumenta|diminuisce}: è la dilatazione termica.',a:0,e:'Scaldando le particelle si agitano di più e si allontanano: il volume aumenta.',r:'r-dilatazione'},
+  {id:'pk17',q:'La temperatura si misura in {gradi Celsius|joule} usando il termometro.',a:0,e:'I gradi Celsius (°C) misurano la temperatura; i joule (J) misurano il calore.',r:'r-calore'},
+  {id:'pk18',q:'I metalli come acciaio, rame e ferro sono buoni {conduttori|isolanti} termici.',a:0,e:'I metalli fanno passare il calore rapidamente: sono conduttori termici.',r:'r-propagazione'},
+  {id:'pk19',q:'Nei solidi il calore si propaga per {conduzione|convezione}.',a:0,e:'La conduzione avviene nei solidi per contatto; la convezione nei fluidi.',r:'r-propagazione'},
+  {id:'pk20',q:'Nella convezione il fluido caldo è {meno denso|più denso} e sale verso l’alto.',a:0,e:'Il fluido caldo è meno denso e sale; quello freddo è più denso e scende.',r:'r-propagazione'},
+  {id:'pk21',q:'Il passaggio diretto da aeriforme a solido, togliendo calore, si chiama {brinamento|sublimazione}.',a:0,e:'Brinamento = aeriforme → solido (si toglie calore). Sublimazione = solido → aeriforme (si fornisce calore).',r:'r-passaggi'},
+  {id:'pk22',q:'Nella fusione, nella vaporizzazione e nella sublimazione si {fornisce|toglie} calore.',a:0,e:'Le frecce rosse continue (fusione, vaporizzazione, sublimazione) indicano che si fornisce calore.',r:'r-passaggi'}
+];
+
+// 3. RISPOSTA MULTIPLA (24 domande, opzioni mescolate automaticamente)
+const BANK_MC = [
+  {id:'mc01',q:'La materia è tutto ciò che...',o:['ha una massa e occupa un volume','si può sempre vedere e toccare','produce luce e calore'],a:0,e:"Anche l'aria è materia, anche se non si vede.",r:'r-materia'},
+  {id:'mc02',q:'La molecola è...',o:['la più piccola parte di una sostanza che ne mantiene le proprietà','uno spazio completamente senza particelle','una forma di energia'],a:0,e:'La molecola è formata da atomi e mantiene le proprietà della sostanza.',r:'r-materia'},
+  {id:'mc03',q:'Da quali atomi è formata una molecola di anidride carbonica?',o:['1 atomo di carbonio e 2 atomi di ossigeno','2 atomi di idrogeno e 1 atomo di ossigeno','3 atomi di ferro uguali'],a:0,e:"Anidride carbonica = 1 atomo di carbonio + 2 di ossigeno. L'acqua è 2 H + 1 O.",r:'r-materia'},
+  {id:'mc04',q:'Quale di queste è una sostanza semplice?',o:['Il rame','L’acqua',"L'anidride carbonica"],a:0,e:'Il rame ha atomi dello stesso tipo; acqua e anidride carbonica sono composti.',r:'r-materia'},
+  {id:'mc05',q:'Quale di questi è un esempio di plasma?',o:['Il Sole, le stelle e i fulmini','Il vetro e il quarzo','Il ghiaccio e l’acqua'],a:0,e:'Il plasma è una specie di gas con proprietà elettriche (Sole, stelle, fulmini, aurora boreale, plasmaball).',r:'r-stati'},
+  {id:'mc06',q:'Da quali due fattori dipende lo stato di aggregazione di una sostanza?',o:["Dall'agitazione delle particelle e dalle forze di coesione",'Solo dal colore e dalla forma del recipiente','Solo dalla forza di gravità'],a:0,e:"Lo stato dipende dall'agitazione (movimento) delle particelle e dalle forze di coesione.",r:'r-stati'},
+  {id:'mc07',q:'Quali caratteristiche hanno i liquidi?',o:['Volume proprio, forma del recipiente e incomprimibili','Forma propria, volume proprio e incomprimibili','Né forma né volume propri e comprimibili'],a:0,e:'I liquidi prendono la forma del recipiente, hanno volume proprio e sono incomprimibili.',r:'r-stati'},
+  {id:'mc08',q:'Come sono disposte e come si muovono le particelle in un aeriforme?',o:['Molto lontane, si muovono veloci in tutte le direzioni e tra loro c’è il vuoto','Molto vicine in posizioni fisse con piccole oscillazioni','Vicine e ordinate come in un cristallo'],a:0,e:'Negli aeriformi le forze di coesione sono molto deboli e le particelle sono molto lontane.',r:'r-stati'},
+  {id:'mc09',q:'Quale proprietà permette alle piante di portare l’acqua fino alle foglie?',o:['La capillarità','La viscosità','La conduzione'],a:0,e:'Le piante sfruttano la capillarità nei tubi sottilissimi (meno di 1 mm).',r:'r-liquidi'},
+  {id:'mc10',q:'Metti in ordine dalla sostanza meno viscosa alla più viscosa:',o:['Acqua, olio, miele','Miele, olio, acqua','Olio, acqua, miele'],a:0,e:'Dalla meno viscosa alla più viscosa: acqua, olio, miele.',r:'r-liquidi'},
+  {id:'mc11',q:'Che cosa significa la parola "fluido"?',o:['Un liquido oppure un aeriforme','Solo un liquido molto caldo','Un solido con particelle disordinate'],a:0,e:'Negli appunti: Fluido = liquido o aeriforme.',r:'r-liquidi'},
+  {id:'mc12',q:'In quale stato la diffusione avviene solo raramente (per esempio nel bronzo)?',o:['Nei solidi','Negli aeriformi','Nei liquidi'],a:0,e:'La diffusione è tipica di aeriformi e liquidi; raramente avviene nei solidi (bronzo).',r:'r-aeriformi'},
+  {id:'mc13',q:'Che cos’è l’equilibrio termico?',o:['La condizione in cui due corpi raggiungono la stessa temperatura','Il momento in cui le particelle si fermano del tutto','Il passaggio del calore dal corpo freddo a quello caldo'],a:0,e:'Il calore passa dal corpo più caldo al più freddo finché hanno la stessa temperatura: equilibrio termico.',r:'r-calore'},
+  {id:'mc14',q:'Nel Sistema Internazionale, in quale unità si misura il calore?',o:['Joule (J)','Gradi Celsius (°C)','Millimetri (mm)'],a:0,e:'Il calore si misura in joule (J) nel Sistema Internazionale, oppure in calorie (cal).',r:'r-misura'},
+  {id:'mc15',q:'Quale strumento dimostra la dilatazione termica dei solidi?',o:["L'apparecchio di Gravesande",'Il termoscopio','I vasi comunicanti'],a:0,e:"L'apparecchio di Gravesande dimostra la dilatazione dei solidi; il termoscopio quella dei liquidi.",r:'r-dilatazione'},
+  {id:'mc16',q:"Che cosa succede all'acqua quando si raffredda da 4 °C a 0 °C?",o:['Aumenta di volume e il ghiaccio risulta meno denso e galleggia','Diminuisce di volume e il ghiaccio va a fondo','Si trasforma subito in aeriforme'],a:0,e:"Caso speciale dell'acqua: da 4 °C a 0 °C aumenta di volume, quindi il ghiaccio è meno denso e galleggia.",r:'r-dilatazione'},
+  {id:'mc17',q:'Quali sono le tre parti principali di un termometro a liquido?',o:['Bulbo, capillare e scala graduata','Vaso, tubo largo e fiamma','Elettroni, protoni e neutroni'],a:0,e:'Termometro: bulbo, capillare, scala graduata. Sfrutta la dilatazione termica di un liquido.',r:'r-misura'},
+  {id:'mc18',q:'Quanto vale 1 caloria (cal) in joule (J)?',o:['4,184 J','100 J','1000 J'],a:0,e:'1 cal = 4,184 J; 1 kcal = 1000 cal.',r:'r-misura'},
+  {id:'mc19',q:'Come si propaga il calore in un cucchiaio di metallo immerso nella zuppa calda?',o:['Per conduzione, per contatto e senza spostamento di materia','Per convezione, con i moti convettivi','Per irraggiamento nel vuoto'],a:0,e:'Nei solidi il calore si propaga per conduzione: le particelle calde urtano quelle vicine.',r:'r-propagazione'},
+  {id:'mc20',q:'In che modo si propaga il calore nei fluidi (liquidi e aeriformi) con spostamento di materia?',o:['Per convezione, formando i moti convettivi','Per conduzione, senza spostamento di materia','Per capillarità'],a:0,e:'Nella convezione il fluido caldo sale e quello freddo scende formando i moti convettivi.',r:'r-propagazione'},
+  {id:'mc21',q:'Chi emette la radiazione termica?',o:['Tutti i corpi','Solo il Sole','Solo i metalli molto caldi'],a:0,e:'La radiazione termica è emessa da tutti i corpi.',r:'r-propagazione'},
+  {id:'mc22',q:'Qual è la differenza tra ebollizione ed evaporazione?',o:["L'ebollizione avviene a una temperatura precisa (100 °C per l'acqua), l'evaporazione anche a temperature più basse","L'ebollizione toglie calore, l'evaporazione lo fornisce","L'evaporazione avviene solo nei solidi"],a:0,e:'Vaporizzazione = ebollizione (al punto di ebollizione) + evaporazione (anche sotto).',r:'r-passaggi'},
+  {id:'mc23',q:'Qual è il punto di fusione del vetro indicato negli appunti?',o:['1700 °C','100 °C','0 °C'],a:0,e:'Negli appunti (pag. 3): acqua 0 °C, vetro 1700 °C.',r:'r-passaggi'},
+  {id:'mc24',q:'Nella curva di riscaldamento del ghiaccio, cosa succede durante i tratti orizzontali (b e d)?',o:['Avviene un passaggio di stato e la temperatura resta costante (sosta termica)','La temperatura sale molto velocemente','Il ghiaccio torna indietro e si raffredda'],a:0,e:'I tratti orizzontali sono le soste termiche: fusione a 0 °C (b) ed ebollizione a 100 °C (d).',r:'r-curva'}
+];
+
+// 4. RIEMPIMENTO / CLOZE (8 brani diversi, ognuno con 4 spazi + 2 parole intruse)
+const BANK_CLOZE = [
+  {id:'cl01',
+   bank:['massa','energia','atomi','vuoto','calore','composto'],
+   text:"La materia è tutto ciò che ha una {massa} e occupa un volume. La luce e il calore non sono materia, ma forme di {energia}. Le molecole sono formate da {atomi}. Uno spazio in cui non ci sono particelle si chiama {vuoto}.",
+   e:['La materia ha una massa e occupa un volume.','Luce, calore e movimento sono forme di energia.','Le molecole sono formate da atomi.','Il vuoto è uno spazio senza particelle.'],
+   r:'r-materia'},
+  {id:'cl02',
+   bank:['stesso','diverso','elettroni','molecola','vuoto','plasma'],
+   text:"La particella fondamentale della materia è l'atomo, formato da {elettroni}, protoni e neutroni. La {molecola} è la più piccola parte di una sostanza che ne mantiene le proprietà. Una sostanza semplice ha atomi dello {stesso} tipo, mentre un composto ha atomi di tipo {diverso}.",
+   e:['Un atomo è formato da elettroni, protoni e neutroni.','La molecola mantiene le proprietà della sostanza.','Sostanza semplice = atomi dello stesso tipo.','Sostanza composta = atomi di tipo diverso.'],
+   r:'r-materia'},
+  {id:'cl03',
+   bank:['coesione','recipiente','comprimibili','amorfo','adesione','cristallino'],
+   text:"Lo stato di una sostanza dipende dall'agitazione delle particelle e dalle forze di {coesione}. I liquidi non hanno forma propria ma prendono quella del {recipiente}. Solo gli aeriformi sono {comprimibili}. Il vetro ha particelle disordinate ed è un solido {amorfo}.",
+   e:['Le forze di coesione tengono unite le particelle della stessa sostanza.','I liquidi prendono la forma del recipiente.','Solidi e liquidi sono incomprimibili; gli aeriformi sono comprimibili.','Il vetro è un solido amorfo ("senza forma").'],
+   r:'r-stati'},
+  {id:'cl04',
+   bank:['gravità','adesione','viscosità','diffusione','coesione','vapore'],
+   text:"La superficie dei liquidi è sempre piatta e orizzontale per la forza di {gravità}. In un tubo capillare l'acqua sale perché vincono le forze di {adesione}. La resistenza di un fluido allo scorrimento si chiama {viscosità}. La proprietà delle particelle di occupare tutto lo spazio disponibile è la {diffusione}.",
+   e:['La superficie piatta e orizzontale è dovuta alla forza di gravità.','Nell’acqua vincono le forze di adesione (nel mercurio quelle di coesione).','La viscosità è la resistenza allo scorrimento.','La diffusione fa occupare tutto lo spazio disponibile.'],
+   r:'r-liquidi'},
+  {id:'cl05',
+   bank:['termometro','Celsius','fusione','ebollizione','joule','solidificazione'],
+   text:"La temperatura si misura con il {termometro}. Si usa la scala {Celsius}, che è una scala centigrada: lo 0 °C corrisponde alla temperatura di {fusione} del ghiaccio e i 100 °C alla temperatura di {ebollizione} dell'acqua.",
+   e:['Lo strumento per misurare la temperatura è il termometro.','La scala centigrada è la scala Celsius.','A 0 °C avviene la fusione del ghiaccio.','A 100 °C avviene l’ebollizione dell’acqua.'],
+   r:'r-misura'},
+  {id:'cl06',
+   bank:['volume','dilatazione termica','Gravesande','aeriformi','densità','termoscopio'],
+   text:"Quando un corpo viene scaldato le particelle si agitano di più e il corpo aumenta di {volume}: questo fenomeno è la {dilatazione termica}. Nei solidi è dimostrata dall'apparecchio di {Gravesande}, ma la dilatazione è più evidente negli {aeriformi}.",
+   e:['Scaldando, il corpo aumenta di volume.','Il fenomeno si chiama dilatazione termica.','L’apparecchio di Gravesande dimostra la dilatazione dei solidi.','La dilatazione è più grande nei gas e nei vapori (aeriformi).'],
+   r:'r-dilatazione'},
+  {id:'cl07',
+   bank:['conduzione','convezione','moti convettivi','irraggiamento','isolanti','equilibrio'],
+   text:"Nei solidi il calore si propaga per contatto attraverso la {conduzione}. Nei fluidi si propaga con spostamento di materia tramite la {convezione}, formando i {moti convettivi}. Anche nel vuoto il calore si propaga per {irraggiamento}.",
+   e:['Nei solidi il calore si propaga per conduzione.','Nei fluidi (liquidi e aeriformi) avviene la convezione.','Il fluido caldo sale e il freddo scende creando moti convettivi.','Nel vuoto il calore si propaga per irraggiamento (radiazione termica).'],
+   r:'r-propagazione'},
+  {id:'cl08',
+   bank:['costante','sosta termica','calore latente','legami','evaporazione','sublimazione'],
+   text:"Durante un passaggio di stato la temperatura resta {costante} anche se si continua a dare calore: questo tratto piatto si chiama {sosta termica}. Il calore fornito in quel momento si chiama {calore latente} e serve ad allentare e rompere i {legami} tra le particelle.",
+   e:['Durante il passaggio di stato la temperatura non sale: resta costante.','Il tratto orizzontale della curva è la sosta termica.','Il calore dato durante la sosta è il calore latente.','Il calore latente serve ad allentare e rompere i legami tra le particelle.'],
+   r:'r-curva'}
+];
+
+// 5. PASSAGGI DI STATO: ESEMPI (3 esempi per ciascuno dei 6 passaggi = 18 esempi totali, solo concetti/sostanze degli appunti)
+const BANK_PHASE = {
+  fusione: [
+    {id:'ph_f1',q:'Un cubetto di ghiaccio viene scaldato a 0 °C e diventa acqua liquida.',e:'Passaggio da solido a liquido fornendo calore: fusione.'},
+    {id:'ph_f2',q:'Il vetro solido viene scaldato fino a 1700 °C e diventa liquido.',e:'Passaggio da solido a liquido fornendo calore: fusione.'},
+    {id:'ph_f3',q:'Un pezzo di ferro solido viene scaldato fino a trasformarsi in ferro liquido.',e:'Passaggio da solido a liquido fornendo calore: fusione.'}
+  ],
+  solidificazione: [
+    {id:'ph_s1',q:"L'acqua liquida viene raffreddata fino a 0 °C e si trasforma in ghiaccio.",e:'Passaggio da liquido a solido togliendo calore: solidificazione.'},
+    {id:'ph_s2',q:'Il vetro liquido viene lasciato raffreddare e torna a essere un solido.',e:'Passaggio da liquido a solido togliendo calore: solidificazione.'},
+    {id:'ph_s3',q:'Del ferro liquido viene raffreddato fino a tornare allo stato solido.',e:'Passaggio da liquido a solido togliendo calore: solidificazione.'}
+  ],
+  vaporizzazione: [
+    {id:'ph_v1',q:"L'acqua in una pentola sul fuoco raggiunge i 100 °C e passa allo stato aeriforme.",e:'Passaggio da liquido ad aeriforme fornendo calore (ebollizione): vaporizzazione.'},
+    {id:'ph_v2',q:"L'acqua lasciata in un recipiente aperto passa lentamente allo stato aeriforme anche sotto i 100 °C.",e:'Anche sotto i 100 °C (evaporazione), il passaggio da liquido ad aeriforme si chiama vaporizzazione.'},
+    {id:'ph_v3',q:"Dell'alcol liquido lasciato in un bicchiere aperto passa allo stato aeriforme.",e:'Passaggio da liquido ad aeriforme fornendo calore: vaporizzazione.'}
+  ],
+  condensazione: [
+    {id:'ph_c1',q:'Il vapore acqueo si raffredda su un vetro freddo e diventa goccioline di acqua liquida.',e:'Passaggio da aeriforme (vapore) a liquido togliendo calore: condensazione.'},
+    {id:'ph_c2',q:'Il vapore acqueo che esce da una pentola sul fuoco tocca un coperchio freddo e torna acqua liquida.',e:'Passaggio da aeriforme a liquido togliendo calore: condensazione.'},
+    {id:'ph_c3',q:'Il vapore di alcol viene raffreddato finché torna allo stato di alcol liquido.',e:'Passaggio da aeriforme (vapore) a liquido togliendo calore: condensazione.'}
+  ],
+  sublimazione: [
+    {id:'ph_u1',q:'Una sostanza solida, ricevendo calore, passa direttamente allo stato aeriforme senza diventare liquida.',e:'Passaggio diretto da solido ad aeriforme fornendo calore: sublimazione.'},
+    {id:'ph_u2',q:'Del ghiaccio solido, in condizioni particolari, si trasforma direttamente in vapore acqueo saltando lo stato liquido.',e:'Passaggio diretto da solido ad aeriforme: sublimazione.'},
+    {id:'ph_u3',q:'Un solido scaldato si trasforma direttamente in gas senza mai passare per lo stato liquido.',e:'Passaggio diretto da solido ad aeriforme fornendo calore: sublimazione.'}
+  ],
+  brinamento: [
+    {id:'ph_b1',q:'Il vapore acqueo si raffredda molto e passa direttamente allo stato solido formando cristalli di ghiaccio, senza diventare acqua liquida.',e:'Passaggio diretto da aeriforme a solido togliendo calore: brinamento.'},
+    {id:'ph_b2',q:'Un aeriforme, perdendo calore, si trasforma direttamente in un solido saltando lo stato liquido.',e:'Passaggio diretto da aeriforme a solido togliendo calore: brinamento.'},
+    {id:'ph_b3',q:'Il vapore acqueo tocca una superficie gelida e diventa subito ghiaccio solido senza passare per lo stato liquido.',e:'Passaggio diretto da aeriforme a solido: brinamento.'}
+  ]
+};
+
+// 6. ATOMI CON p.f. E p.b. INDICATI — SOLO ATOMI PRESENTI NEGLI APPUNTI DEFINITIVI (PAG. 1 E 2)
+// Ogni atomo ha valori reali di punto di fusione (pf) e punto di ebollizione (pb) in °C,
+// e scala grafica progettata per una lettura limpida e inequivocabile.
+const ATOMS = [
+  {id:'ferro',   name:'Ferro',    pf:1538, pb:2862, yMin:0,    yMax:3000, step:500, minor:250, tStart:400,  tEnd:3000, temps:{Solido:[20,100,500,1000,1400], Liquido:[1700,2000,2400,2700], Aeriforme:[3000,3200,3500]}},
+  {id:'rame',    name:'Rame',     pf:1085, pb:2562, yMin:0,    yMax:3000, step:500, minor:250, tStart:250,  tEnd:2920, temps:{Solido:[20,200,600,950],       Liquido:[1200,1500,2000,2400], Aeriforme:[2700,3000,3200]}},
+  {id:'argento', name:'Argento',  pf:962,  pb:2162, yMin:0,    yMax:2500, step:500, minor:250, tStart:200,  tEnd:2450, temps:{Solido:[20,150,500,850],       Liquido:[1100,1500,1800,2000], Aeriforme:[2300,2500,2800]}},
+  {id:'mercurio',name:'Mercurio', pf:-39,  pb:357,  yMin:-100, yMax:400,  step:100, minor:50,  tStart:-90,  tEnd:395,  temps:{Solido:[-100,-80,-60,-50],     Liquido:[-10,20,100,250,320],  Aeriforme:[400,450,500]}},
+  {id:'ossigeno',name:'Ossigeno', pf:-219, pb:-183, yMin:-260, yMax:-160, step:20,  minor:10,  tStart:-252, tEnd:-165, temps:{Solido:[-250,-240,-230],       Liquido:[-210,-200,-190],      Aeriforme:[-150,-100,0,20]}},
+  {id:'idrogeno',name:'Idrogeno', pf:-259, pb:-253, yMin:-270, yMax:-240, step:5,   minor:0,   tStart:-268, tEnd:-243, temps:{Solido:[-270,-265,-262],       Liquido:[-257,-256,-255],      Aeriforme:[-240,-200,-100,20]}}
+];
+
+// 7. MINI CRUCIVERBA (52 parole senza accenti, tutte rigorosamente dagli Appunti definitivi pag. 1-3)
+const BANK_CW = [
+  {id:'cw01',w:'MATERIA',c:'Tutto ciò che ha una massa e occupa un volume.',r:'r-materia'},
+  {id:'cw02',w:'MASSA',c:'Insieme al volume, ogni corpo di materia ne ha una.',r:'r-materia'},
+  {id:'cw03',w:'VOLUME',c:'Lo spazio occupato dalla materia.',r:'r-materia'},
+  {id:'cw04',w:'ARIA',c:'Non si vede, ma è materia (non è il vuoto).',r:'r-materia'},
+  {id:'cw05',w:'CORPO',c:'Porzione definita di materia: oggetto, animale o persona.',r:'r-materia'},
+  {id:'cw06',w:'ENERGIA',c:'Non è materia: causa cambiamenti e si trasforma.',r:'r-materia'},
+  {id:'cw07',w:'LUCE',c:'Una forma di energia, insieme al calore e al movimento.',r:'r-materia'},
+  {id:'cw08',w:'CALORE',c:'Forma di energia (termica) che passa dal corpo caldo a quello freddo.',r:'r-calore'},
+  {id:'cw09',w:'ATOMO',c:'La particella fondamentale della materia; vuol dire "indivisibile".',r:'r-materia'},
+  {id:'cw10',w:'MOLECOLA',c:'La più piccola parte di una sostanza che ne mantiene le proprietà.',r:'r-materia'},
+  {id:'cw11',w:'COMPOSTO',c:'Sostanza formata da atomi di tipo diverso, come acqua e anidride carbonica.',r:'r-materia'},
+  {id:'cw12',w:'VUOTO',c:'Uno spazio completamente senza particelle.',r:'r-materia'},
+  {id:'cw13',w:'FERRO',c:'Sostanza semplice solida e buon conduttore termico.',r:'r-materia',grp:'metallo'},
+  {id:'cw14',w:'RAME',c:'Metallo, sostanza semplice e buon conduttore termico.',r:'r-propagazione',grp:'metallo'},
+  {id:'cw15',w:'ARGENTO',c:'Sostanza semplice formata da atomi dello stesso tipo (metallo).',r:'r-materia',grp:'semplice'},
+  {id:'cw16',w:'ELIO',c:'Sostanza semplice formata da atomi dello stesso tipo (4 lettere).',r:'r-materia',grp:'semplice'},
+  {id:'cw17',w:'OSSIGENO',c:'Gas a temperatura ambiente; presente nell’acqua e nell’anidride carbonica.',r:'r-materia'},
+  {id:'cw18',w:'IDROGENO',c:'Nell’acqua ce ne sono 2 atomi insieme a 1 di ossigeno.',r:'r-materia'},
+  {id:'cw19',w:'CARBONIO',c:'Nell’anidride carbonica ce n’è 1 atomo insieme a 2 di ossigeno.',r:'r-materia'},
+  {id:'cw20',w:'SOLIDO',c:'Stato della materia con forma propria e volume proprio.',r:'r-stati'},
+  {id:'cw21',w:'LIQUIDO',c:'Stato con volume proprio ma che prende la forma del recipiente.',r:'r-stati'},
+  {id:'cw22',w:'AERIFORME',c:'Stato senza forma né volume propri, comprimibile.',r:'r-stati'},
+  {id:'cw23',w:'PLASMA',c:'Specie di gas con proprietà elettriche (Sole, stelle, fulmini).',r:'r-stati'},
+  {id:'cw24',w:'COESIONE',c:'Forze che tengono unite le particelle della stessa sostanza.',r:'r-forze'},
+  {id:'cw25',w:'ADESIONE',c:'Forze tra sostanze diverse: fanno salire l’acqua nel capillare.',r:'r-forze'},
+  {id:'cw26',w:'QUARZO',c:'Solido cristallino con particelle ordinate, insieme a sale e diamante.',r:'r-solidi',grp:'cristallo'},
+  {id:'cw27',w:'DIAMANTE',c:'Solido cristallino con particelle ordinate, insieme a sale e quarzo.',r:'r-solidi',grp:'cristallo'},
+  {id:'cw28',w:'SALE',c:'Solido cristallino con particelle ordinate, insieme a diamante e quarzo.',r:'r-solidi',grp:'cristallo'},
+  {id:'cw29',w:'AMORFO',c:'Solido con particelle disordinate; vuol dire "senza forma".',r:'r-solidi'},
+  {id:'cw30',w:'VETRO',c:'Solido amorfo e isolante termico; punto di fusione 1700 °C.',r:'r-solidi'},
+  {id:'cw31',w:'MERCURIO',c:'Nel tubo capillare scende perché vincono le forze di coesione.',r:'r-liquidi'},
+  {id:'cw32',w:'MIELE',c:'Tra acqua, olio e miele è il fluido più viscoso.',r:'r-liquidi'},
+  {id:'cw33',w:'FLUIDO',c:'Parola che indica un liquido oppure un aeriforme.',r:'r-liquidi'},
+  {id:'cw34',w:'VAPORE',c:'Viene da una sostanza che a temperatura ambiente è liquida.',r:'r-aeriformi'},
+  {id:'cw35',w:'GAS',c:'È aeriforme già a temperatura ambiente (ossigeno, metano, aria).',r:'r-aeriformi'},
+  {id:'cw36',w:'BRONZO',c:'Solido in cui raramente avviene la diffusione.',r:'r-aeriformi'},
+  {id:'cw37',w:'BULBO',c:'Una delle tre parti del termometro, con capillare e scala graduata.',r:'r-misura'},
+  {id:'cw38',w:'CELSIUS',c:'La scala centigrada della temperatura (0 °C e 100 °C).',r:'r-misura'},
+  {id:'cw39',w:'JOULE',c:'Unità di misura del calore nel Sistema Internazionale.',r:'r-misura'},
+  {id:'cw40',w:'CALORIA',c:'Calore per scaldare di 1 °C un grammo di acqua distillata.',r:'r-misura'},
+  {id:'cw41',w:'GHIACCIO',c:'Acqua allo stato solido: è meno denso dell’acqua liquida e galleggia.',r:'r-dilatazione'},
+  {id:'cw42',w:'METALLI',c:'Buoni conduttori termici: acciaio, rame, ferro.',r:'r-propagazione'},
+  {id:'cw43',w:'LEGNO',c:'Isolante termico, insieme a plastica, vetro e lana.',r:'r-propagazione',grp:'isolante'},
+  {id:'cw44',w:'LANA',c:'Isolante termico, insieme a plastica, legno e vetro.',r:'r-propagazione',grp:'isolante'},
+  {id:'cw45',w:'PLASTICA',c:'Isolante termico, insieme a legno, vetro e lana.',r:'r-propagazione',grp:'isolante'},
+  {id:'cw46',w:'SOLE',c:'Il suo calore arriva sulla Terra per irraggiamento, anche nel vuoto.',r:'r-propagazione'},
+  {id:'cw47',w:'FUSIONE',c:'Passaggio di stato da solido a liquido fornendo calore.',r:'r-passaggi'},
+  {id:'cw48',w:'SOSTA',c:'Tratto piatto della curva di riscaldamento: ... termica.',r:'r-curva'},
+  {id:'cw49',w:'LATENTE',c:'Calore "nascosto" che allenta e rompe i legami durante il passaggio di stato.',r:'r-curva'},
+  {id:'cw50',w:'PIANTE',c:'Usano la capillarità per portare l’acqua alle foglie.',r:'r-liquidi'},
+  {id:'cw51',w:'METANO',c:'Esempio di gas, aeriforme già a temperatura ambiente.',r:'r-aeriformi'},
+  {id:'cw52',w:'ALCOL',c:'Sostanza liquida a temperatura ambiente da cui si forma un vapore.',r:'r-aeriformi'}
+];
+
+// 8. DOMANDE APERTE (16 domande singole da 2 punti ciascuna, 100% da pag. 1-3)
+const BANK_OPEN = [
+  {id:'op01',q:"Che cos'è la materia?",r:'r-materia',
+   rub:[
+    {t:'È tutto ciò che ha una massa e occupa un volume.',k:[['massa'],['volume']]},
+    {t:"Anche l'aria è materia (ed è formata da particelle sempre in movimento).",k:[['aria','particell','moviment']]}
+   ],
+   m:"La materia è tutto ciò che ha una massa e occupa un volume. Anche l'aria è materia, anche se non si vede, ed è formata da particelle sempre in movimento."},
+  {id:'op02',q:"Che cos'è l'energia?",r:'r-materia',
+   rub:[
+    {t:'Non è materia: è la capacità di causare cambiamenti o produrre effetti sulla materia.',k:[['non e materia','cambiament','effetti']]},
+    {t:'Forme di energia sono luce, calore e movimento; non si crea e non si distrugge, ma si trasforma.',k:[['luce','calore','moviment','trasforma','non si crea']]}
+   ],
+   m:"L'energia non è materia: è la capacità di causare cambiamenti o produrre effetti sulla materia. Esempi di energia sono la luce, il calore e il movimento; l'energia non si crea e non si distrugge, ma si trasforma."},
+  {id:'op03',q:"Che cos'è una molecola?",r:'r-materia',
+   rub:[
+    {t:'È la più piccola parte di una sostanza che ne mantiene le proprietà.',k:[['piu piccola','propriet']]},
+    {t:"È formata da atomi (esempio: acqua = 2 atomi di idrogeno + 1 di ossigeno, oppure anidride carbonica = 1 di carbonio + 2 di ossigeno).",k:[['atom'],['acqua','idrogeno','ossigeno','carbonio','anidride']]}
+   ],
+   m:"La molecola è la più piccola parte di una sostanza che ne mantiene le proprietà ed è formata da atomi. Per esempio una molecola d'acqua è formata da 2 atomi di idrogeno e 1 atomo di ossigeno."},
+  {id:'op04',q:"Che differenza c'è tra una sostanza semplice e una sostanza composta?",r:'r-materia',
+   rub:[
+    {t:'La sostanza semplice è formata da atomi dello stesso tipo (es. ferro, rame, argento, elio, ossigeno).',k:[['semplic'],['stesso tipo','ugual','ferro','rame','argento','elio','ossigeno']]},
+    {t:'La sostanza composta (composto) è formata da atomi di tipo diverso (es. acqua, anidride carbonica).',k:[['compost'],['divers','acqua','anidride']]}
+   ],
+   m:"Una sostanza semplice è formata da atomi dello stesso tipo (come ferro, rame o ossigeno), mentre una sostanza composta è formata da atomi di tipo diverso (come l'acqua e l'anidride carbonica)."},
+  {id:'op05',q:'Come si comportano solidi, liquidi e aeriformi riguardo a forma e volume?',r:'r-stati',
+   rub:[
+    {t:'I solidi hanno forma propria e volume proprio; i liquidi prendono la forma del recipiente ma hanno volume proprio.',k:[['solid','liquid'],['forma propria','volume proprio','recipiente']]},
+    {t:'Gli aeriformi non hanno né forma né volume propri e occupano tutto lo spazio.',k:[['aeriform','gas'],['ne forma','ne volume','nessuna forma','tutto lo spazio','non hanno']]}
+   ],
+   m:"I solidi hanno forma propria e volume proprio. I liquidi non hanno forma propria, perché prendono la forma del recipiente, ma hanno volume proprio. Gli aeriformi non hanno né forma né volume propri e occupano tutto lo spazio disponibile."},
+  {id:'op06',q:"Che differenza c'è tra forze di coesione e forze di adesione?",r:'r-forze',
+   rub:[
+    {t:'Le forze di coesione tengono unite le particelle della stessa sostanza.',k:[['coesion'],['stessa sostanza','stesse','ugual']]},
+    {t:'Le forze di adesione agiscono tra particelle di sostanze diverse (es. liquido e parete del bicchiere).',k:[['adesion'],['divers','bicchiere']]}
+   ],
+   m:"Le forze di coesione tengono unite le particelle della stessa sostanza, mentre le forze di adesione agiscono tra particelle di sostanze diverse, per esempio tra un liquido e la parete del bicchiere."},
+  {id:'op07',q:"Che differenza c'è tra solidi cristallini e solidi amorfi?",r:'r-solidi',
+   rub:[
+    {t:'I solidi cristallini (cristalli) hanno particelle ordinate (es. sale, diamante, quarzo).',k:[['cristall'],['ordinat','sale','diamante','quarzo']]},
+    {t:'I solidi amorfi ("senza forma") hanno particelle disordinate (es. vetro).',k:[['amorf'],['disordinat','senza forma','vetro']]}
+   ],
+   m:"I solidi cristallini hanno particelle ordinate, come il sale, il diamante e il quarzo. I solidi amorfi ('senza forma') hanno invece particelle disordinate, come il vetro."},
+  {id:'op08',q:"Che cos'è la capillarità?",r:'r-liquidi',
+   rub:[
+    {t:'In un tubo sottilissimo (capillare, meno di 1 mm) il liquido arriva a un livello diverso da quello intorno (la usano anche le piante).',k:[['tubo','capillar','sottil','1 mm','livello diverso','piante']]},
+    {t:"L'acqua sale perché vincono le forze di adesione; il mercurio scende perché vincono le forze di coesione.",k:[['acqua','mercurio'],['sale','scende','adesion','coesion']]}
+   ],
+   m:"La capillarità avviene in un tubo sottilissimo (capillare, meno di 1 mm), dove il liquido arriva a un livello diverso da quello intorno: l'acqua sale perché vincono le forze di adesione, mentre il mercurio scende perché vincono le forze di coesione. Le piante la usano per portare l'acqua alle foglie."},
+  {id:'op09',q:"Che cos'è la viscosità?",r:'r-liquidi',
+   rub:[
+    {t:'È la resistenza che un fluido (liquido o aeriforme) oppone allo scorrimento.',k:[['resistenz','scorriment']]},
+    {t:'Esempio dalla meno viscosa alla più viscosa: acqua, olio, miele.',k:[['acqua','olio','miele']]}
+   ],
+   m:"La viscosità è la resistenza che un fluido oppone allo scorrimento. Dalla sostanza meno viscosa alla più viscosa abbiamo per esempio acqua, olio e miele."},
+  {id:'op10',q:"Che differenza c'è tra un gas e un vapore?",r:'r-aeriformi',
+   rub:[
+    {t:'Il gas è aeriforme già a temperatura ambiente (es. ossigeno, metano, aria).',k:[['gas'],['temperatura ambiente','gia','ossigeno','metano','aria']]},
+    {t:'Il vapore viene da una sostanza che a temperatura ambiente è liquida (es. vapore acqueo, vapore di alcol).',k:[['vapor'],['liquid','acqueo','alcol']]}
+   ],
+   m:"Un gas è una sostanza che è già allo stato aeriforme a temperatura ambiente (come ossigeno, metano e aria). Un vapore invece viene da una sostanza che a temperatura ambiente è liquida (come il vapore acqueo o il vapore di alcol)."},
+  {id:'op11',q:"Che differenza c'è tra temperatura e calore?",r:'r-calore',
+   rub:[
+    {t:"La temperatura indica lo stato termico (l'agitazione delle particelle) e si misura con il termometro in gradi Celsius (°C).",k:[['temperatur'],['agitazion','stato termico','termometro','celsius','°c','gradi']]},
+    {t:"Il calore è una forma di energia (energia termica) che passa dal corpo più caldo a quello più freddo e si misura in joule o calorie.",k:[['calor'],['energi','caldo','freddo','equilibrio','joule','calori']]}
+   ],
+   m:"La temperatura indica lo stato termico di un corpo, cioè l'agitazione termica delle sue particelle, e si misura con il termometro in gradi Celsius (°C). Il calore invece è una forma di energia (energia termica) che passa dal corpo più caldo a quello più freddo e si misura in joule o calorie."},
+  {id:'op12',q:"Che cos'è la dilatazione termica?",r:'r-dilatazione',
+   rub:[
+    {t:'Quando un corpo viene scaldato le particelle si agitano di più e si allontanano: il corpo aumenta di volume (raffreddando diminuisce).',k:[['scald','aument','volume'],['particell','agit','allontan','diminuis','raffredd']]},
+    {t:'Avviene nei solidi (apparecchio di Gravesande), nei liquidi (termoscopio) ed è più evidente negli aeriformi.',k:[['solid','liquid','aeriform','gravesande','termoscopio','piu evidente','piu grande']]}
+   ],
+   m:"La dilatazione termica è l'aumento di volume di un corpo quando viene scaldato, perché le sue particelle si agitano di più e si allontanano (quando si raffredda il volume diminuisce). Avviene nei solidi, nei liquidi ed è più evidente negli aeriformi."},
+  {id:'op13',q:"Perché il ghiaccio galleggia sull'acqua?",r:'r-dilatazione',
+   rub:[
+    {t:"L'acqua è un caso speciale: raffreddandosi da 4 °C a 0 °C aumenta di volume.",k:[['4','0','aumenta di volume','aument','volume']]},
+    {t:"Per questo il ghiaccio è meno denso dell'acqua liquida e rimane in superficie.",k:[['meno dens','densit','superficie','galleggi']]}
+   ],
+   m:"L'acqua ha un comportamento speciale: raffreddandosi da 4 °C a 0 °C aumenta di volume. Per questo il ghiaccio è meno denso dell'acqua liquida e galleggia in superficie."},
+  {id:'op14',q:'In quali tre modi si propaga il calore?',r:'r-propagazione',
+   rub:[
+    {t:'Cita conduzione (nei solidi), convezione (nei fluidi) e irraggiamento (anche nel vuoto).',k:[['conduzion'],['convezion'],['irraggiament','irradiament']]},
+    {t:'Spiega come avviene almeno uno dei tre modi oppure fa un esempio (cucchiaio nella zuppa, acqua nella pentola, Sole).',k:[['solid','contatto','cucchiaio','fluid','moti convettivi','pentola','vuoto','radiazione','sole']]}
+   ],
+   m:"Il calore si propaga in tre modi: per conduzione nei solidi per contatto (cucchiaio di metallo nella zuppa calda), per convezione nei fluidi con i moti convettivi (acqua in una pentola sul fuoco) e per irraggiamento anche nel vuoto tramite la radiazione termica (calore del Sole sulla Terra)."},
+  {id:'op15',q:"Che cos'è la sosta termica nella curva di riscaldamento?",r:'r-curva',
+   rub:[
+    {t:'È il tratto piatto durante un passaggio di stato in cui la temperatura resta costante anche se si continua a dare calore.',k:[['temperatura'],['costant','ferma','non sale','non cambia','piatto']]},
+    {t:"Per l'acqua avviene durante la fusione a 0 °C e durante l'ebollizione a 100 °C.",k:[['passaggio di stato','fusion','ebollizion','0','100']]}
+   ],
+   m:"La sosta termica è il tratto orizzontale della curva di riscaldamento in cui, durante un passaggio di stato (per l'acqua a 0 °C nella fusione e a 100 °C nell'ebollizione), la temperatura resta costante anche se si continua a fornire calore."},
+  {id:'op16',q:"Che cos'è il calore latente?",r:'r-curva',
+   rub:[
+    {t:'È il calore fornito durante un passaggio di stato ("latente" vuol dire "che sta nascosto").',k:[['passaggio di stato','nascosto','sosta']]},
+    {t:'Non fa salire la temperatura, ma serve ad allentare e rompere i legami tra le particelle.',k:[['non fa salire','temperatura','legam','allentar','romper']]}
+   ],
+   m:"Il calore latente ('che sta nascosto') è il calore fornito durante un passaggio di stato: non fa salire la temperatura, ma serve ad allentare e rompere i legami tra le particelle."}
+];
+
+// ============================================================================
+// MOTORE DI GENERAZIONE CASUALE (STILE QUIZ PATENTE) E STATO APPLICAZIONE
+// ============================================================================
+(function(){
+const LS = 'scienzeA2_gen_v5';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const cleanChar = ch => norm(ch).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 1);
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const fmtTemp = t => (t < 0 ? '−' + Math.abs(t) : String(t)) + ' °C';
+
+const ICO = {
+  sun: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>',
+  moon: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+  refresh: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
+  target: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>',
+  zap: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  vol: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+  ok: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
+  ko: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  book: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+  trophy: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+  swap: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 16-4-4 4-4"/><path d="M3 12h18"/><path d="m17 8 4 4-4 4"/></svg>',
+  tf: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>',
+  pick: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10l-5.1 3.7L16.8 20 12 16.3 7.2 20l1.9-6.3L4 10l6.1-1.2z"/></svg>',
+  mc: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4" cy="6" r="1.4" fill="currentColor"/><circle cx="4" cy="12" r="1.4" fill="currentColor"/><circle cx="4" cy="18" r="1.4" fill="currentColor"/></svg>',
+  cloze: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h7"/><rect x="13" y="9.5" width="7" height="5" rx="1.5"/><path d="M4 17h12"/></svg>',
+  match: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+  graph: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M6 17l3-4h4l3-6h4"/></svg>',
+  cw: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  open: '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>'
+};
+const EX_COLOR = {tf:'var(--c1)', pick:'var(--c2)', mc:'var(--c5)', cloze:'var(--c3)', match:'var(--c6)', graph:'var(--c4)', cw:'var(--c7)', open:'var(--c8)'};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Estrazione intelligente: privilegia sempre le domande non viste di recente
+function pickFresh(pool, count, usedIds){
+  const fresh = shuffle(pool.filter(x => !usedIds.includes(x.id)));
+  const seen = shuffle(pool.filter(x => usedIds.includes(x.id)));
+  const chosen = fresh.concat(seen).slice(0, count);
+  return chosen;
+}
+
+// Generatore algoritmico di mini cruciverba (max 5 definizioni, sempre diverso e compatto)
+function buildCrossword(pool, targetCount, recentIds){
+  const fresh = shuffle(pool.filter(x => !recentIds.includes(x.id)));
+  const seen = shuffle(pool.filter(x => recentIds.includes(x.id)));
+  const orderedBase = fresh.concat(seen);
+  const key = (r, c) => r + ',' + c;
+
+  let best = null, bestPartial = null;
+  for(let attempt = 0; attempt < 30; attempt++){
+    const candPool = shuffle(orderedBase.slice(0, 26)).concat(shuffle(orderedBase.slice(26)));
+    const grid = new Map();
+    const placed = [];
+    let gMinR = 0, gMaxR = 0, gMinC = 0, gMaxC = 0;
+
+    const canPlace = (word, r0, c0, dir) => {
+      const dr = dir === 'V' ? 1 : 0, dc = dir === 'H' ? 1 : 0;
+      if(grid.has(key(r0 - dr, c0 - dc))) return false;
+      if(grid.has(key(r0 + dr * word.length, c0 + dc * word.length))) return false;
+      let crosses = 0;
+      for(let i = 0; i < word.length; i++){
+        const r = r0 + dr * i, c = c0 + dc * i;
+        const cell = grid.get(key(r, c));
+        if(cell){
+          if(cell.ch !== word[i]) return false;
+          if(dir === 'H' && cell.h) return false;
+          if(dir === 'V' && cell.v) return false;
+          crosses++;
+        } else {
+          const nr1 = r + (dir === 'H' ? -1 : 0), nc1 = c + (dir === 'H' ? 0 : -1);
+          const nr2 = r + (dir === 'H' ? 1 : 0),  nc2 = c + (dir === 'H' ? 0 : 1);
+          if(grid.has(key(nr1, nc1)) || grid.has(key(nr2, nc2))) return false;
+        }
+      }
+      return crosses > 0;
+    };
+
+    const doPlace = (entry, r0, c0, dir) => {
+      const dr = dir === 'V' ? 1 : 0, dc = dir === 'H' ? 1 : 0;
+      for(let i = 0; i < entry.w.length; i++){
+        const r = r0 + dr * i, c = c0 + dc * i;
+        const k = key(r, c);
+        const cell = grid.get(k) || {ch: entry.w[i], h: false, v: false};
+        if(dir === 'H') cell.h = true; else cell.v = true;
+        grid.set(k, cell);
+        if(r < gMinR) gMinR = r; if(r > gMaxR) gMaxR = r;
+        if(c < gMinC) gMinC = c; if(c > gMaxC) gMaxC = c;
+      }
+      placed.push({entry, r: r0, c: c0, dir});
+    };
+
+    const first = candPool[0];
+    doPlace(first, 0, 0, 'H');
+    const used = new Set([first.id]);
+    const usedGrps = new Set(first.grp ? [first.grp] : []);
+
+    for(let step = 1; step < targetCount; step++){
+      const spots = [];
+      for(const item of candPool){
+        if(used.has(item.id)) continue;
+        if(item.grp && usedGrps.has(item.grp)) continue;
+        for(const [k, cell] of grid.entries()){
+          const [gr, gc] = k.split(',').map(Number);
+          const wantDir = cell.h && !cell.v ? 'V' : (cell.v && !cell.h ? 'H' : null);
+          if(!wantDir) continue;
+          for(let i = 0; i < item.w.length; i++){
+            if(item.w[i] !== cell.ch) continue;
+            const r0 = wantDir === 'V' ? gr - i : gr;
+            const c0 = wantDir === 'H' ? gc - i : gc;
+            if(canPlace(item.w, r0, c0, wantDir)){
+              const rEnd = r0 + (wantDir === 'V' ? item.w.length - 1 : 0);
+              const cEnd = c0 + (wantDir === 'H' ? item.w.length - 1 : 0);
+              const minR = Math.min(gMinR, r0), maxR = Math.max(gMaxR, rEnd);
+              const minC = Math.min(gMinC, c0), maxC = Math.max(gMaxC, cEnd);
+              const area = (maxR - minR + 1) * (maxC - minC + 1);
+              spots.push({item, r0, c0, dir: wantDir, area, fresh: !recentIds.includes(item.id)});
+            }
+          }
+        }
+        if(spots.length > 36) break;
+      }
+      if(!spots.length) break;
+      spots.sort((a, b) => (b.fresh - a.fresh) || (a.area - b.area));
+      const pick = spots[Math.floor(Math.random() * Math.min(4, spots.length))];
+      doPlace(pick.item, pick.r0, pick.c0, pick.dir);
+      used.add(pick.item.id);
+      if(pick.item.grp) usedGrps.add(pick.item.grp);
+    }
+
+    if(placed.length === targetCount){
+      const rows = gMaxR - gMinR + 1, cols = gMaxC - gMinC + 1;
+      const hCount = placed.filter(p => p.dir === 'H').length;
+      const vCount = placed.filter(p => p.dir === 'V').length;
+      const sc = rows * cols + Math.abs(rows - cols) * 4 + (hCount === 0 || vCount === 0 ? 1000 : 0);
+      if(!best || sc < best.sc){
+        best = {rows, cols, minR: gMinR, minC: gMinC, placed, sc};
+      }
+    } else if(!bestPartial || placed.length > bestPartial.placed.length){
+      const rows = gMaxR - gMinR + 1, cols = gMaxC - gMinC + 1;
+      bestPartial = {rows, cols, minR: gMinR, minC: gMinC, placed, sc: rows * cols};
+    }
+  }
+  if(!best) best = bestPartial;
+
+  // Normalizza coordinate da (0,0) e assegna i numeri classici da cruciverba
+  const normPlaced = best.placed.map(p => ({
+    id: p.entry.id,
+    a: p.entry.w,
+    q: p.entry.c,
+    r: p.entry.r,
+    row: p.r - best.minR,
+    col: p.c - best.minC,
+    dir: p.dir
+  }));
+  // Ordine di lettura (alto -> basso, sinistra -> destra), H prima di V se condividono lo stesso inizio
+  normPlaced.sort((a, b) => (a.row - b.row) || (a.col - b.col) || (a.dir === 'H' ? -1 : 1));
+  const numMap = new Map();
+  let nextNum = 1;
+  normPlaced.forEach(w => {
+    const startKey = w.row + ',' + w.col;
+    if(!numMap.has(startKey)) numMap.set(startKey, nextNum++);
+    w.num = numMap.get(startKey);
+  });
+  return {rows: best.rows, cols: best.cols, items: normPlaced};
+}
+
+let S = {
+  fs: 17,
+  theme: '',
+  mode: 'sim',
+  seq: 0,
+  recent: {tf:[], pk:[], mc:[], cl:[], ph:[], at:[], cw:[], op:[]},
+  history: [],
+  quiz: null,
+  st: null
+};
+
+const blankState = () => ({ans:{}, chk:{}, rub:{}, cw:{}, t0:0, t1:0, saved:false});
+
+try {
+  const raw = JSON.parse(localStorage.getItem(LS) || 'null');
+  if(raw && typeof raw === 'object'){
+    if(raw.fs) S.fs = +raw.fs || 17;
+    if(raw.theme) S.theme = raw.theme;
+    if(raw.mode === 'train' || raw.mode === 'sim') S.mode = raw.mode;
+    if(raw.seq) S.seq = +raw.seq || 0;
+    if(raw.recent) S.recent = Object.assign(S.recent, raw.recent);
+    if(Array.isArray(raw.history)) S.history = raw.history.slice(0, 12);
+    if(raw.quiz && raw.st){ S.quiz = raw.quiz; S.st = Object.assign(blankState(), raw.st); }
+  } else {
+    const old = JSON.parse(localStorage.getItem('scienzeA2_gen_v4') || localStorage.getItem('scienzeA2_gen_v3') || localStorage.getItem('scienzeA2_gen_v2') || 'null');
+    if(old && typeof old === 'object'){
+      if(old.theme) S.theme = old.theme;
+      if(old.mode === 'train' || old.mode === 'sim') S.mode = old.mode;
+      if(old.seq) S.seq = +old.seq || 0;
+      if(old.recent) S.recent = Object.assign(S.recent, old.recent);
+      if(Array.isArray(old.history)) S.history = old.history.slice(0, 12);
+    }
+  }
+} catch(e){}
+
+const save = () => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch(e){} };
+
+function pushRecent(key, ids, maxKeep){
+  const cur = (S.recent[key] || []).filter(id => !ids.includes(id)).concat(ids);
+  S.recent[key] = cur.slice(-maxKeep);
+}
+
+// Genera una scheda nuova diversa ogni volta (30 punti totali, tutte e 8 le tipologie)
+function generateQuiz(){
+  S.seq = (S.seq || 0) + 1;
+
+  // 1. Vero o Falso: 3 domande (3 pt)
+  const tfItems = pickFresh(BANK_TF, 3, S.recent.tf || []).map(x => ({...x}));
+  pushRecent('tf', tfItems.map(x => x.id), 18);
+
+  // 2. Scegli la parola corretta: 3 domande (3 pt) con ordine dei bottoni mescolato
+  const pkItems = pickFresh(BANK_PICK, 3, S.recent.pk || []).map(x => {
+    const m = x.q.match(/^(.*)\{(.+)\|(.+)\}(.*)$/);
+    const flip = Math.random() < 0.5;
+    const w0 = flip ? m[3] : m[2];
+    const w1 = flip ? m[2] : m[3];
+    const a = flip ? (1 - x.a) : x.a;
+    return {id:x.id, q:`${m[1]}{${w0}|${w1}}${m[4]}`, a, e:x.e, r:x.r};
+  });
+  pushRecent('pk', pkItems.map(x => x.id), 15);
+
+  // 3. Risposta multipla: 3 domande (3 pt) con opzioni mescolate
+  const mcItems = pickFresh(BANK_MC, 3, S.recent.mc || []).map(x => {
+    const indexed = x.o.map((txt, idx) => ({txt, ok: idx === x.a}));
+    const sh = shuffle(indexed);
+    return {id:x.id, q:x.q, o:sh.map(z => z.txt), a:sh.findIndex(z => z.ok), e:x.e, r:x.r};
+  });
+  pushRecent('mc', mcItems.map(x => x.id), 16);
+
+  // 4. Riempimento: 1 brano con 4 spazi (4 pt) con banca parole mescolata
+  const clPick = pickFresh(BANK_CLOZE, 1, S.recent.cl || [])[0];
+  pushRecent('cl', [clPick.id], 5);
+  const clozeEx = {
+    t:'cloze', title:'Riempimento: completa con le parole date',
+    instr:'Trascina le parole dal riquadro negli spazi vuoti (oppure toccale). Due parole non servono.',
+    bank: shuffle(clPick.bank),
+    text: clPick.text,
+    e: clPick.e,
+    r: clPick.r
+  };
+
+  // 5. Passaggi di stato: 4 esempi (4 passaggi diversi sui 6, in ordine casuale) (4 pt)
+  const phaseOrder = shuffle(SIX).slice(0, 4);
+  const phItems = phaseOrder.map(p => {
+    const picked = pickFresh(BANK_PHASE[p], 1, S.recent.ph || [])[0];
+    return {id:picked.id, q:picked.q, a:p, e:picked.e, r:'r-passaggi'};
+  });
+  pushRecent('ph', phItems.map(x => x.id), 12);
+
+  // 6. Atomi con p.f. e p.b. indicati: 1 grafico (2 pt) + stato fisico a temperatura X di un elemento della tabella (2 pt) = 4 pt
+  const target = pickFresh(ATOMS, 1, S.recent.at || [])[0];
+  pushRecent('at', [target.id], 4);
+  const others = shuffle(ATOMS.filter(a => a.id !== target.id)).slice(0, 3);
+  const tableAtoms = shuffle([target, ...others]);
+  const stateAtom = tableAtoms[Math.floor(Math.random() * tableAtoms.length)];
+  const states = ['Solido', 'Liquido', 'Aeriforme'];
+  const stateAns = states[Math.floor(Math.random() * states.length)];
+  const candTemps = stateAtom.temps[stateAns];
+  const stateTemp = candTemps[Math.floor(Math.random() * candTemps.length)];
+  const stateExpl = stateAns === 'Solido'
+    ? `${fmtTemp(stateTemp)} è minore del punto di fusione di ${stateAtom.name} (${fmtTemp(stateAtom.pf)}), quindi l'elemento è allo stato solido.`
+    : stateAns === 'Liquido'
+      ? `${fmtTemp(stateTemp)} è compresa tra il punto di fusione (${fmtTemp(stateAtom.pf)}) e il punto di ebollizione (${fmtTemp(stateAtom.pb)}) di ${stateAtom.name}, quindi l'elemento è allo stato liquido.`
+      : `${fmtTemp(stateTemp)} è maggiore del punto di ebollizione di ${stateAtom.name} (${fmtTemp(stateAtom.pb)}), quindi l'elemento è allo stato aeriforme.`;
+  const graphEx = {
+    t:'graph',
+    title:'Grafico di cambiamento di fase e stato fisico',
+    instr:'Osserva la tabella con i punti di fusione (p.f.) e di ebollizione (p.b.) e il grafico temperatura-tempo, poi rispondi alle due domande (2 punti ciascuna).',
+    targetId: target.id,
+    table: tableAtoms.map(x => x.id),
+    items: [
+      {
+        kind:'atom', pts:2,
+        q:'In base al grafico di riscaldamento e alla tabella, quale atomo è rappresentato?',
+        o: tableAtoms.map(x => x.name),
+        a: target.name,
+        e: `Nel grafico la prima sosta termica (fusione) è a ${fmtTemp(target.pf)} e la seconda (ebollizione) è a ${fmtTemp(target.pb)}: corrisponde a ${target.name}.`,
+        r: 'r-curva'
+      },
+      {
+        kind:'state', pts:2,
+        q:`A temperatura ${fmtTemp(stateTemp)}, in che stato fisico si trova l'elemento ${stateAtom.name}?`,
+        o: states,
+        a: stateAns,
+        e: stateExpl,
+        r: 'r-passaggi'
+      }
+    ],
+    r:'r-curva'
+  };
+
+  // 7. Mini cruciverba: 5 definizioni generate casualmente (5 pt)
+  const cw = buildCrossword(BANK_CW, 5, S.recent.cw || []);
+  pushRecent('cw', cw.items.map(x => x.id), 30);
+
+  // 8. Domande aperte: 2 domande singole da 2 punti ciascuna (4 pt)
+  const opItems = pickFresh(BANK_OPEN, 2, S.recent.op || []).map(x => ({...x}));
+  pushRecent('op', opItems.map(x => x.id), 10);
+
+  S.quiz = {
+    num: S.seq,
+    created: Date.now(),
+    ex: [
+      {t:'tf',    title:'Vero o falso', instr:'Leggi ogni frase e scegli Vero o Falso.', items:tfItems},
+      {t:'pick',  title:'Scegli la parola corretta', instr:'In ogni frase scegli la parola giusta tra le due.', items:pkItems},
+      {t:'mc',    title:'Risposta multipla', instr:"Per ogni domanda c'è una sola risposta giusta.", items:mcItems},
+      clozeEx,
+      {t:'match', title:'Passaggi di stato: riconosci l’esempio', instr:'Leggi ogni esempio e scegli a quale passaggio di stato corrisponde.', items:phItems, r:'r-passaggi'},
+      graphEx,
+      {t:'cw',    title:'Mini cruciverba', instr:'Completa lo schema con 5 parole degli appunti (una lettera per casella, senza accenti). Clicca su una definizione o su una casella per scrivere.', rows:cw.rows, cols:cw.cols, items:cw.items},
+      {t:'open',  title:'Domande aperte', instr:'Rispondi con frasi semplici usando solo quello che hai studiato negli appunti. Ogni domanda vale 2 punti: 1 punto per ogni idea giusta.', items:opItems}
+    ]
+  };
+  S.st = blankState();
+  CW_SEL = null;
+  WARN = null; MISS = null; ARM = false;
+  save();
+}
+
+// ============================================================================
+// GENERATORE SVG DINAMICO PER IL GRAFICO DI CAMBIAMENTO DI FASE (ESERCIZIO 6)
+// ============================================================================
+function atomGraphSvg(atomId){
+  const a = ATOMS.find(x => x.id === atomId);
+  const W = 460, H = 250;
+  const xL = 74, xR = 442, yT = 24, yB = 212;
+  const mapY = temp => yB - ((temp - a.yMin) / (a.yMax - a.yMin)) * (yB - yT);
+
+  let grid = '';
+  // Linee secondarie (minor) se presenti
+  if(a.minor > 0){
+    for(let t = a.yMin; t <= a.yMax; t += a.minor){
+      if((t - a.yMin) % a.step === 0) continue;
+      const y = mapY(t).toFixed(1);
+      grid += `<line x1="${xL}" y1="${y}" x2="${xR}" y2="${y}" class="svg-grid" stroke-dasharray="2 4" opacity="0.55"/>`;
+      grid += `<line x1="${xL-4}" y1="${y}" x2="${xL}" y2="${y}" class="svg-axis" stroke-width="1.2"/>`;
+    }
+  }
+  // Linee principali (major) con etichette numeriche
+  for(let t = a.yMin; t <= a.yMax; t += a.step){
+    const y = mapY(t).toFixed(1);
+    const lab = t < 0 ? '−' + Math.abs(t) : String(t);
+    grid += `<line x1="${xL}" y1="${y}" x2="${xR}" y2="${y}" class="svg-grid"/>`;
+    grid += `<line x1="${xL-6}" y1="${y}" x2="${xL}" y2="${y}" class="svg-axis" stroke-width="1.6"/>`;
+    grid += `<text x="${xL-10}" y="${(+y + 5).toFixed(1)}" text-anchor="end" font-size="13" font-weight="700" class="svg-ink">${lab}</text>`;
+  }
+
+  // Punti della curva di riscaldamento
+  const y0 = mapY(a.tStart);
+  const yPf = mapY(a.pf);
+  const yPb = mapY(a.pb);
+  const yEnd = mapY(a.tEnd);
+
+  const x0 = xL + 8;
+  const x1 = xL + 66;
+  const x2 = xL + 162;
+  const x3 = xL + 224;
+  const x4 = xL + 320;
+  const x5 = xL + 358;
+
+  const pts = [
+    [x0, y0], [x1, yPf], [x2, yPf], [x3, yPb], [x4, yPb], [x5, yEnd]
+  ].map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafico temperatura-tempo di riscaldamento con due soste termiche">
+    ${grid}
+    <line x1="${xL}" y1="${yB}" x2="${xR}" y2="${yB}" class="svg-axis"/>
+    <line x1="${xL}" y1="${yB}" x2="${xL}" y2="${yT-10}" class="svg-axis"/>
+    <text x="${xL+6}" y="15" font-size="13" font-weight="700" class="svg-muted">temperatura (°C)</text>
+    <text x="${xR}" y="${H-8}" text-anchor="end" font-size="13" font-weight="700" class="svg-muted">tempo</text>
+    <line x1="${xL}" y1="${yPf.toFixed(1)}" x2="${x1}" y2="${yPf.toFixed(1)}" class="svg-guide"/>
+    <line x1="${xL}" y1="${yPb.toFixed(1)}" x2="${x3}" y2="${yPb.toFixed(1)}" class="svg-guide"/>
+    <circle cx="${xL}" cy="${yPf.toFixed(1)}" r="4" class="svg-dot"/>
+    <circle cx="${xL}" cy="${yPb.toFixed(1)}" r="4" class="svg-dot"/>
+    <polyline points="${pts}" class="svg-red" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="${((x1+x2)/2).toFixed(1)}" y="${(yPf-8).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink">1ª sosta</text>
+    <text x="${((x3+x4)/2).toFixed(1)}" y="${(yPb-8).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" class="svg-ink">2ª sosta</text>
+  </svg>`;
+}
+
+// ============================================================================
+// FUNZIONI DI VALUTAZIONE E RENDERING
+// ============================================================================
+let WARN = null, MISS = null, BACK = null, ARM = false, cur = 'quiz', CW_SEL = null, CLOZE_PICK = null;
+
+// Utility per il mini cruciverba
+function cwWordCells(w){
+  const out = [];
+  const dr = w.dir === 'V' ? 1 : 0, dc = w.dir === 'H' ? 1 : 0;
+  for(let i = 0; i < w.a.length; i++) out.push({r: w.row + dr*i, c: w.col + dc*i, ch: w.a[i]});
+  return out;
+}
+function cwMeta(ex){
+  const cells = new Map();
+  ex.items.forEach((w, ii) => {
+    cwWordCells(w).forEach((pos, idx) => {
+      const ck = pos.r + ',' + pos.c;
+      const cell = cells.get(ck) || {r: pos.r, c: pos.c, ch: pos.ch, num: 0, words: []};
+      if(idx === 0) cell.num = w.num;
+      cell.words.push({ii, dir: w.dir, idx});
+      cells.set(ck, cell);
+    });
+  });
+  return cells;
+}
+function syncCwAnswers(ei){
+  const ex = S.quiz.ex[ei];
+  if(!ex || ex.t !== 'cw') return;
+  if(!S.st.cw) S.st.cw = {};
+  ex.items.forEach((w, ii) => {
+    const str = cwWordCells(w).map(p => S.st.cw[p.r + ',' + p.c] || '').join('');
+    const full = cwWordCells(w).every(p => !!(S.st.cw[p.r + ',' + p.c]));
+    S.st.ans[ei + '-' + ii] = full ? str : '';
+  });
+}
+
+const clozeParts = ex => {
+  const out = []; let i = 0;
+  ex.text.split(/(\{[^}]+\})/).forEach(p => {
+    if(/^\{.+\}$/.test(p)) out.push({a:p.slice(1,-1), i:i++});
+    else if(p) out.push(p);
+  });
+  return out;
+};
+const itemsOf = ex => ex.t === 'cloze'
+  ? clozeParts(ex).filter(p => typeof p !== 'string').map(p => ({a:p.a, e:ex.e[p.i]}))
+  : ex.items;
+const maxOf = ex => ex.t === 'open'
+  ? ex.items.reduce((s, it) => s + it.rub.length, 0)
+  : itemsOf(ex).reduce((s, it) => s + (it.pts || 1), 0);
+const totalMax = () => S.quiz.ex.reduce((s, ex) => s + maxOf(ex), 0);
+
+const keys = sc => {
+  const out = [];
+  S.quiz.ex.forEach((ex, ei) => {
+    if(sc !== 'all' && sc !== ei) return;
+    itemsOf(ex).forEach((it, ii) => out.push({ei, ii, key:ei+'-'+ii, ex, it}));
+  });
+  return out;
+};
+const has = v => v !== undefined && v !== null && v !== '';
+const empty = (st, k) => {
+  const v = st.ans[k.key];
+  if(k.ex.t === 'cw') return !has(v) || String(v).length < k.it.a.length;
+  return !has(v) || (k.ex.t === 'open' && String(v).trim().length < 3);
+};
+const right = (ex, it, v) => {
+  if(!has(v)) return false;
+  if(ex.t === 'mc' || ex.t === 'pick') return +v === it.a;
+  if(ex.t === 'cw') return String(v).toUpperCase() === it.a;
+  return v === it.a;
+};
+const score = (st, k) => k.ex.t === 'open'
+  ? (st.rub[k.key] || []).filter(Boolean).length
+  : (right(k.ex, k.it, st.ans[k.key]) ? (k.it.pts || 1) : 0);
+const itemMax = k => k.ex.t === 'open' ? k.it.rub.length : (k.it.pts || 1);
+const allChecked = () => keys('all').every(k => S.st.chk[k.key]);
+const exChecked = ei => keys(ei).every(k => S.st.chk[k.key]);
+const exScore = ei => keys(ei).reduce((s, k) => s + score(S.st, k), 0);
+const propose = (it, txt) => {
+  const n = norm(txt);
+  return it.rub.map(r => r.k.every(g => g.some(w => n.includes(w))));
+};
+const touch = () => { if(!S.st.t0) S.st.t0 = Date.now(); };
+const isMiss = key => MISS && MISS.has(key);
+const cls = k => S.st.chk[k.key] ? (k.ex.t === 'open' ? '' : (score(S.st, k) ? ' ok' : ' ko')) : (isMiss(k.key) ? ' miss' : '');
+const refBtn = (r, from) => r && REFS[r] ? `<div><button class="ref" data-ref="${r}" data-from="${from}">${ICO.book}<span>Vedi negli appunti: ${esc(REFS[r])}</span></button></div>` : '';
+const fb = (k, ans) => {
+  if(!S.st.chk[k.key]) return '';
+  if(score(S.st, k)) return `<div class="fb"><span class="v">${ICO.ok} Corretto!</span></div>`;
+  return `<div class="fb"><span class="v">${ICO.ko} Da rivedere.</span> Risposta giusta: <b>${esc(ans)}</b>. ${esc(k.it.e || '')}${refBtn(k.it.r || k.ex.r, 'it-'+k.key)}</div>`;
+};
+const btns = (k, vals, labels, ok, v) => vals.map((val, i) => {
+  const on = has(v) && String(v) === String(val), c = S.st.chk[k.key];
+  return `<button class="opt${c && String(val) === String(ok) ? ' right' : ''}" id="c-${k.key}-${i}" data-k="${k.key}" data-v="${esc(val)}" aria-pressed="${on}"${c ? ' disabled' : ''}>${labels[i]}</button>`;
+}).join('');
+const sel = (k, opts, v, label) => {
+  const c = S.st.chk[k.key];
+  const r = c ? (score(S.st, k) ? ' ok' : ' ko') : '';
+  return `<select id="c-${k.key}" data-k="${k.key}" class="${v ? 'filled' : ''}${r}" aria-label="${esc(label)}"${c ? ' disabled' : ''}><option value="">Scegli...</option>${opts.map(w => `<option value="${esc(w)}"${w === v ? ' selected' : ''}>${esc(w)}</option>`).join('')}</select>`;
+};
+const warnBox = sc => `<div class="warn" id="warn-box" role="alert"><p><b>${WARN.n === 1 ? 'Manca 1 risposta' : 'Mancano '+WARN.n+' risposte'}</b> (evidenziate con il bordo arancione).</p><div class="act"><button class="btn ghost" data-missing="1">Vai alle mancanti</button><button class="btn" data-force="${sc}">Correggi lo stesso</button></div></div>`;
+
+function cwActiveBarHtml(ei){
+  const ex = S.quiz.ex[ei];
+  if(!ex || ex.t !== 'cw') return '';
+  if(!CW_SEL || CW_SEL.ei !== ei){
+    return `<div class="cw-active-bar idle" id="cw-bar-${ei}"><span class="cw-active-tx">Tocca una casella o una definizione per iniziare a scrivere.</span></div>`;
+  }
+  const w = ex.items[CW_SEL.ii];
+  if(!w) return '';
+  const cell = cwMeta(ex).get(CW_SEL.r + ',' + CW_SEL.c);
+  const canFlip = cell && cell.words.length > 1;
+  const dirLabel = w.dir === 'H' ? `${w.num} → Orizz.` : `${w.num} ↓ Vert.`;
+  return `<div class="cw-active-bar" id="cw-bar-${ei}">
+    <div class="cw-active-tx"><span class="cw-dir-pill">${dirLabel}</span>${esc(w.q)}</div>
+    ${canFlip ? `<button class="cw-flip" type="button" data-cw-flip="${ei}" aria-label="Cambia direzione">${ICO.swap}<span>Gira</span></button>` : ''}
+  </div>`;
+}
+
+function renderEx(ex, ei){
+  const st = S.st, ks = keys(ei), done = exChecked(ei), mx = maxOf(ex);
+  const ec = EX_COLOR[ex.t] || 'var(--c1)';
+  const icon = ICO[ex.t] || ICO.tf;
+  let h = `<section class="ex" id="ex-${ei}" style="--ec:${ec}">
+    <div class="ex-h">
+      <div class="ex-title">
+        <span class="ex-ic" aria-hidden="true">${icon}</span>
+        <h2><span class="ex-num">Esercizio ${ei+1}</span>${esc(ex.title)}</h2>
+      </div>
+      <span class="pts${done ? ' done' : ''}">${done ? exScore(ei)+'/'+mx+' pt' : mx+' pt'}</span>
+    </div>
+    <p class="instr">${esc(ex.instr)}</p>`;
+
+  if(ex.t === 'tf'){
+    ks.forEach(k => {
+      h += `<div class="it${cls(k)}" id="it-${k.key}"><div class="tf-row"><div class="q"><span class="n">${k.ii+1}</span><span class="tx">${esc(k.it.q)}</span></div><div class="tf-boxes" role="group" aria-label="Vero o Falso">${btns(k, ['V','F'], ['V','F'], k.it.a, st.ans[k.key])}</div></div>${fb(k, k.it.a === 'V' ? 'Vero' : 'Falso')}</div>`;
+    });
+  }
+  if(ex.t === 'pick'){
+    ks.forEach(k => {
+      const m = k.it.q.match(/^(.*)\{(.+)\|(.+)\}(.*)$/), op = [m[2], m[3]];
+      h += `<div class="it${cls(k)}" id="it-${k.key}"><div class="q"><span class="n">${k.ii+1}</span><span class="tx">${esc(m[1])}<span class="pick" role="group" aria-label="Scegli una parola">${btns(k, [0,1], op.map(esc), k.it.a, st.ans[k.key])}</span>${esc(m[4])}</span></div>${fb(k, op[k.it.a])}</div>`;
+    });
+  }
+  if(ex.t === 'mc'){
+    ks.forEach(k => {
+      h += `<div class="it${cls(k)}" id="it-${k.key}"><div class="q"><span class="n">${k.ii+1}</span><span class="tx">${esc(k.it.q)}</span></div><div class="opts mc">${btns(k, [0,1,2], k.it.o.map((o, i) => `<span class="ltr">${'ABC'[i]}</span><span>${esc(o)}</span>`), k.it.a, st.ans[k.key])}</div>${fb(k, 'ABC'[k.it.a]+'. '+k.it.o[k.it.a])}</div>`;
+    });
+  }
+  if(ex.t === 'cloze'){
+    const parts = clozeParts(ex), used = new Set(ks.map(k => st.ans[k.key]).filter(Boolean));
+    const anyC = ks.some(k => st.chk[k.key]), allC = ks.every(k => st.chk[k.key]), okAll = allC && ks.every(k => score(st, k)), miss = ks.some(k => isMiss(k.key));
+    const pickedWord = CLOZE_PICK && CLOZE_PICK.ei === ei ? CLOZE_PICK.word : null;
+    h += `<div class="bank" aria-label="Parole da usare">${ex.bank.map(w => {
+      const isUsed = used.has(w);
+      const isPicked = !isUsed && pickedWord === w;
+      return `<button type="button" class="chip${isUsed ? ' used' : ''}${isPicked ? ' picked' : ''}" data-drag-word="${esc(w)}" data-drag-ei="${ei}"${isUsed || allC ? ' disabled' : ''}>${esc(w)}</button>`;
+    }).join('')}</div>`;
+    let p = '';
+    parts.forEach(x => {
+      if(typeof x === 'string') p += esc(x);
+      else {
+        const k = ks[x.i], v = st.ans[k.key] || '', c = st.chk[k.key];
+        if(c){
+          const ok = score(st, k);
+          p += `<span class="slot ${ok ? 'ok' : 'ko'}">${v ? esc(v) : '............'}</span>`;
+        } else if(v){
+          p += `<button type="button" class="slot filled" id="c-${k.key}" data-drop-k="${k.key}" data-drop-ei="${ei}" data-drag-word="${esc(v)}" data-drag-from="${k.key}" title="Trascina altrove o tocca per togliere">${esc(v)}</button>`;
+        } else {
+          p += `<button type="button" class="slot${isMiss(k.key) ? ' miss' : ''}${pickedWord ? ' ready' : ''}" id="c-${k.key}" data-drop-k="${k.key}" data-drop-ei="${ei}" aria-label="Spazio vuoto">............</button>`;
+        }
+      }
+    });
+    h += `<div class="it${allC ? (okAll ? ' ok' : ' ko') : (miss ? ' miss' : '')}" id="it-${ei}-0"><div class="q"><span class="tx cloze">${p}</span></div>`;
+    if(anyC){
+      if(okAll){
+        h += `<div class="fb"><span class="v">${ICO.ok} Corretto!</span></div>`;
+      } else {
+        const wrong = ks.filter(k => st.chk[k.key] && !score(st, k));
+        h += `<div class="fb">${wrong.map(k => `<div><span class="vko">${ICO.ko}</span> Parola giusta: <b>${esc(k.it.a)}</b>. ${esc(k.it.e)}</div>`).join('')}${refBtn(ex.r, 'it-'+ei+'-0')}</div>`;
+      }
+    }
+    h += '</div>';
+  }
+  if(ex.t === 'match'){
+    ks.forEach(k => {
+      h += `<div class="it${cls(k)}" id="it-${k.key}"><div class="row"><div class="q"><span class="n">${k.ii+1}</span><span class="tx">${esc(k.it.q)}</span></div>${sel(k, SIX, st.ans[k.key] || '', k.it.q)}</div>${fb(k, k.it.a)}</div>`;
+    });
+  }
+  if(ex.t === 'graph'){
+    const tableObjs = ex.table.map(id => ATOMS.find(a => a.id === id));
+    h += `<div class="atom-wrap">
+      <table class="atom-tbl">
+        <thead><tr><th>Atomo</th><th>p.f.</th><th>p.b.</th></tr></thead>
+        <tbody>${tableObjs.map(a => `<tr><td>${esc(a.name)}</td><td>${fmtTemp(a.pf)}</td><td>${fmtTemp(a.pb)}</td></tr>`).join('')}</tbody>
+      </table>
+      <figure class="atom-fig">${atomGraphSvg(ex.targetId)}<figcaption>1ª sosta = fusione (p.f.) · 2ª sosta = ebollizione (p.b.)</figcaption></figure>
+    </div>`;
+    ks.forEach(k => {
+      const opts = k.it.o;
+      const gCls = k.it.kind === 'atom' ? 'opts grid2' : 'opts grid3';
+      h += `<div class="it${cls(k)}" id="it-${k.key}">
+        <div class="q"><span class="n">${k.ii+1}</span><span class="tx"><b>${esc(k.it.q)}</b> <span class="note">(${k.it.pts || 1} pt)</span></span></div>
+        <div class="${gCls}">${btns(k, opts, opts.map(esc), k.it.a, st.ans[k.key])}</div>
+        ${fb(k, k.it.a)}
+      </div>`;
+    });
+  }
+  if(ex.t === 'cw'){
+    const cells = cwMeta(ex);
+    const cwMap = st.cw || {};
+    let gridHtml = `<div class="cw-grid" style="--cw-cols:${ex.cols};grid-template-columns:repeat(${ex.cols},auto)" data-cw-ei="${ei}">`;
+    for(let r = 0; r < ex.rows; r++){
+      for(let c = 0; c < ex.cols; c++){
+        const ck = r + ',' + c;
+        const cell = cells.get(ck);
+        if(!cell){
+          gridHtml += `<div class="cw-blk" aria-hidden="true"></div>`;
+          continue;
+        }
+        const val = cwMap[ck] || '';
+        const locked = cell.words.every(w => st.chk[ei + '-' + w.ii]) ||
+          cell.words.some(w => st.chk[ei + '-' + w.ii] && score(st, ks[w.ii]) === 1);
+        const anyChk = cell.words.some(w => st.chk[ei + '-' + w.ii]);
+        const anyMiss = cell.words.some(w => isMiss(ei + '-' + w.ii));
+        let stCls = '';
+        if(anyChk) stCls = (val === cell.ch ? ' ok' : ' ko');
+        else if(anyMiss && !val) stCls = ' miss';
+        const hi = CW_SEL && CW_SEL.ei === ei && cell.words.some(w => w.ii === CW_SEL.ii) ? ' cw-hi' : '';
+        const curCls = CW_SEL && CW_SEL.ei === ei && CW_SEL.r === r && CW_SEL.c === c ? ' cw-cur' : '';
+        gridHtml += `<div class="cw-cell${stCls}${hi}${curCls}" data-cw-cell="${ck}">
+          ${cell.num ? `<span class="cw-num">${cell.num}</span>` : ''}
+          <input class="cw-in" id="cw-${ei}-${r}-${c}" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" enterkeyhint="next" maxlength="2" autocomplete="off" spellcheck="false"
+            data-cw-ei="${ei}" data-cw-r="${r}" data-cw-c="${c}" value="${esc(val)}"
+            aria-label="Riga ${r+1}, colonna ${c+1}"${locked ? ' disabled' : ''}>
+        </div>`;
+      }
+    }
+    gridHtml += '</div>';
+
+    const renderClue = k => {
+      const w = k.it;
+      const act = CW_SEL && CW_SEL.ei === ei && CW_SEL.ii === k.ii ? ' cw-act' : '';
+      return `<div class="cw-clue${cls(k)}${act}" id="it-${k.key}" data-cw-clue="${ei}-${k.ii}">
+        <div class="cw-clue-row">
+          <span class="cw-clue-n">${w.num}.</span>
+          <span class="cw-clue-tx">${esc(w.q)}</span>
+        </div>
+        ${fb(k, w.a)}
+      </div>`;
+    };
+    const hClues = ks.filter(k => k.it.dir === 'H');
+    const vClues = ks.filter(k => k.it.dir === 'V');
+
+    h += `<div class="cw-wrap">
+      ${cwActiveBarHtml(ei)}
+      <div class="cw-board-box">${gridHtml}</div>
+      <div class="cw-clues">
+        <div class="cw-grp"><h3>→ Orizzontali</h3>${hClues.map(renderClue).join('')}</div>
+        <div class="cw-grp"><h3>↓ Verticali</h3>${vClues.map(renderClue).join('')}</div>
+      </div>
+    </div>`;
+  }
+  if(ex.t === 'open'){
+    ks.forEach(k => {
+      const c = st.chk[k.key], r = st.rub[k.key] || [];
+      h += `<div class="it${c ? '' : (isMiss(k.key) ? ' miss' : '')}" id="it-${k.key}">
+        <div class="q"><span class="n">${k.ii+1}</span><span class="tx"><b>${esc(k.it.q)}</b> <span class="note">(${k.it.rub.length} pt)</span></span></div>
+        <textarea id="c-${k.key}" data-k="${k.key}" placeholder="Scrivi qui la tua risposta..." aria-label="Risposta alla domanda ${k.ii+1}"${c ? ' readonly' : ''}>${esc(st.ans[k.key] || '')}</textarea>`;
+      if(c){
+        h += `<div class="rub"><p><b>Punti: ${r.filter(Boolean).length} / ${k.it.rub.length}</b> · Spunta le idee presenti nella tua risposta:</p>${k.it.rub.map((x, i) => `<label><input type="checkbox" data-k="${k.key}" data-i="${i}"${r[i] ? ' checked' : ''}><span>${esc(x.t)}</span></label>`).join('')}</div>
+        <div class="model"><b>Risposta modello:</b> ${esc(k.it.m)}${refBtn(k.it.r, 'it-'+k.key)}</div>`;
+      }
+      h += '</div>';
+    });
+  }
+
+  if(WARN && WARN.scope === ei) h += warnBox(ei);
+  return h + '</section>';
+}
+
+function renderEnd(){
+  const st = S.st;
+  const resetB = `<button class="btn ghost" data-reset="1">${ARM ? 'Conferma azzeramento' : 'Azzera questo test'}</button>`;
+  const newB = `<button class="btn primary" data-new="1">${ICO.refresh}<span>Nuovo test</span></button>`;
+
+  if(!allChecked()){
+    let h = `<div class="act"><button class="btn okbtn" data-check="all">${ICO.ok}<span>Consegna e correggi tutto</span></button>${resetB}${newB}</div>`;
+    if(WARN && WARN.scope === 'all') h += warnBox('all');
+    return h;
+  }
+
+  const ks = keys('all'), mx = totalMax();
+  const tot = ks.reduce((s, k) => s + score(st, k), 0);
+  const voto = Math.max(4, Math.round((tot / mx * 10) * 2) / 2);
+  const min = st.t0 && st.t1 ? Math.max(1, Math.round((st.t1 - st.t0) / 60000)) : 0;
+  const errs = ks.some(k => score(st, k) < itemMax(k));
+  const tier = tot >= 24 ? 'good' : (tot >= 18 ? 'mid' : 'low');
+
+  if(!st.saved){
+    st.saved = true;
+    S.history.unshift({num:S.quiz.num, tot, mx, voto});
+    S.history = S.history.slice(0, 12);
+    save();
+  } else if(S.history[0] && S.history[0].num === S.quiz.num){
+    S.history[0].tot = tot;
+    S.history[0].voto = voto;
+    save();
+  }
+
+  return `<div class="res" id="res-box">
+    <div class="res-top">
+      <div class="res-medal ${tier}" aria-hidden="true">${ICO.trophy}</div>
+      <div>
+        <p class="big">${tot} / ${mx} punti · Voto ${String(voto).replace('.', ',')}</p>
+        <p class="res-sub">Test #${S.quiz.num}${min ? ' · '+min+(min === 1 ? ' min' : ' min') : ''}${errs ? ' · Rivedi le risposte in rosso' : ' · Tutte giuste, bravissimo!'}</p>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Esercizio</th><th>Punti</th></tr></thead>
+      <tbody>
+        ${S.quiz.ex.map((ex, ei) => `<tr><td>${ei+1}. ${esc(ex.title)}</td><td><b>${exScore(ei)}</b> / ${maxOf(ex)}</td></tr>`).join('')}
+        <tr><td><b>Totale</b></td><td><b>${tot} / ${mx}</b></td></tr>
+      </tbody>
+    </table>
+    <div class="act">
+      ${newB}
+      ${errs ? `<button class="btn okbtn" data-retry="1">${ICO.refresh}<span>Riprova solo gli errori</span></button>` : ''}
+      ${resetB}
+    </div>
+  </div>`;
+}
+
+function renderHistory(){
+  if(!S.history.length) return '';
+  const avg = (S.history.reduce((s, h) => s + h.voto, 0) / S.history.length).toFixed(1).replace('.', ',');
+  return `<div class="hist">
+    <h3>${ICO.trophy}<span>Ultimi test (${S.history.length} · media ${avg})</span></h3>
+    <div class="hist-list">${S.history.map(h => {
+      const c = h.tot >= 24 ? 'good' : (h.tot >= 18 ? 'mid' : 'low');
+      return `<span class="hist-pill ${c}">#${h.num}: ${h.tot}/${h.mx} (${String(h.voto).replace('.',',')})</span>`;
+    }).join('')}</div>
+  </div>`;
+}
+
+function renderQuiz(){
+  const sy = window.scrollY;
+  let h = '';
+  S.quiz.ex.forEach((ex, ei) => { h += renderEx(ex, ei); });
+  h += renderEnd() + renderHistory();
+  $('view-quiz').innerHTML = h;
+  if(Math.abs(window.scrollY - sy) > 4) window.scrollTo(0, sy);
+}
+
+// ============================================================================
+// AZIONI UTENTE
+// ============================================================================
+function scrollToKey(key){
+  const el = $('it-'+key) || $('ex-'+key.split('-')[0]);
+  if(el) el.scrollIntoView({block:'center', behavior:smooth()});
+}
+
+function check(sc, force){
+  const ks = keys(sc).filter(k => !S.st.chk[k.key]);
+  const miss = ks.filter(k => empty(S.st, k));
+  if(miss.length && !force){
+    WARN = {scope:sc, n:miss.length};
+    MISS = new Set(miss.map(k => k.key));
+    renderQuiz();
+    const w = $('warn-box');
+    if(w) w.scrollIntoView({block:'center', behavior:smooth()});
+    return;
+  }
+  WARN = null; MISS = null;
+  ks.forEach(k => {
+    S.st.chk[k.key] = true;
+    if(k.ex.t === 'open') S.st.rub[k.key] = propose(k.it, S.st.ans[k.key] || '');
+  });
+  if(allChecked() && !S.st.t1) S.st.t1 = Date.now();
+  save(); renderQuiz();
+  const target = allChecked() ? $('res-box') : $('ex-'+sc);
+  if(target) target.scrollIntoView({block:'start', behavior:smooth()});
+}
+
+function retryErrors(){
+  let first = null;
+  const cwLockedCells = new Set();
+  // Individua le caselle che appartengono a parole del cruciverba già corrette
+  S.quiz.ex.forEach((ex, ei) => {
+    if(ex.t !== 'cw') return;
+    ex.items.forEach((w, ii) => {
+      const k = {ei, ii, key:ei+'-'+ii, ex, it:w};
+      if(S.st.chk[k.key] && score(S.st, k) === 1){
+        cwWordCells(w).forEach(p => cwLockedCells.add(p.r + ',' + p.c));
+      }
+    });
+  });
+  keys('all').forEach(k => {
+    if(S.st.chk[k.key] && score(S.st, k) < itemMax(k)){
+      delete S.st.chk[k.key];
+      if(k.ex.t === 'cw'){
+        if(!S.st.cw) S.st.cw = {};
+        cwWordCells(k.it).forEach(p => {
+          const ck = p.r + ',' + p.c;
+          if(!cwLockedCells.has(ck)) delete S.st.cw[ck];
+        });
+        syncCwAnswers(k.ei);
+      } else if(k.ex.t !== 'open'){
+        delete S.st.ans[k.key];
+      }
+      delete S.st.rub[k.key];
+      if(!first) first = k;
+    }
+  });
+  S.st.t1 = 0; WARN = null; MISS = null;
+  save(); renderQuiz();
+  if(first) scrollToKey(first.key);
+}
+
+// Aggiorna evidenziazione del cruciverba senza ricaricare il DOM
+function updateCwHighlight(){
+  document.querySelectorAll('.cw-cell.cw-hi, .cw-cell.cw-cur').forEach(el => el.classList.remove('cw-hi', 'cw-cur'));
+  document.querySelectorAll('.cw-clue.cw-act').forEach(el => el.classList.remove('cw-act'));
+  if(!CW_SEL) return;
+  const ex = S.quiz.ex[CW_SEL.ei];
+  if(!ex || ex.t !== 'cw') return;
+  const w = ex.items[CW_SEL.ii];
+  if(w){
+    cwWordCells(w).forEach(p => {
+      const cell = document.querySelector(`.cw-cell[data-cw-cell="${p.r},${p.c}"]`);
+      if(cell) cell.classList.add('cw-hi');
+    });
+    const clue = $(`it-${CW_SEL.ei}-${CW_SEL.ii}`);
+    if(clue) clue.classList.add('cw-act');
+  }
+  const curCell = document.querySelector(`.cw-cell[data-cw-cell="${CW_SEL.r},${CW_SEL.c}"]`);
+  if(curCell) curCell.classList.add('cw-cur');
+  const bar = $('cw-bar-' + CW_SEL.ei);
+  if(bar) bar.outerHTML = cwActiveBarHtml(CW_SEL.ei);
+}
+
+function focusCwCell(ei, r, c){
+  const inp = $(`cw-${ei}-${r}-${c}`);
+  if(inp && !inp.disabled){
+    inp.focus();
+    inp.select();
+  }
+}
+
+function selectCwWord(ei, ii){
+  const ex = S.quiz.ex[ei];
+  if(!ex || ex.t !== 'cw') return;
+  const w = ex.items[ii];
+  if(!w) return;
+  const cells = cwWordCells(w);
+  const cwMap = S.st.cw || {};
+  const firstFree = cells.find(p => !cwMap[p.r + ',' + p.c] && !($(`cw-${ei}-${p.r}-${p.c}`)?.disabled))
+    || cells.find(p => !($(`cw-${ei}-${p.r}-${p.c}`)?.disabled))
+    || cells[0];
+  CW_SEL = {ei, ii, r: firstFree.r, c: firstFree.c, dir: w.dir};
+  updateCwHighlight();
+  const bar = $('cw-bar-' + ei);
+  if(bar) bar.scrollIntoView({block:'nearest', behavior:smooth()});
+  focusCwCell(ei, firstFree.r, firstFree.c);
+}
+
+function moveCwInWord(ei, ii, r, c, step){
+  const ex = S.quiz.ex[ei];
+  const w = ex && ex.items[ii];
+  if(!w) return;
+  const cells = cwWordCells(w);
+  let idx = cells.findIndex(p => p.r === r && p.c === c);
+  if(idx < 0) return;
+  for(let k = idx + step; k >= 0 && k < cells.length; k += step){
+    const p = cells[k];
+    const inp = $(`cw-${ei}-${p.r}-${p.c}`);
+    if(inp && !inp.disabled){
+      CW_SEL = {ei, ii, r: p.r, c: p.c, dir: w.dir};
+      updateCwHighlight();
+      focusCwCell(ei, p.r, p.c);
+      return;
+    }
+  }
+}
+
+function resetCurrent(){
+  if(!ARM){
+    ARM = true; renderQuiz();
+    setTimeout(() => { if(ARM){ ARM = false; renderQuiz(); } }, 5000);
+    return;
+  }
+  ARM = false; S.st = blankState(); CW_SEL = null; WARN = null; MISS = null;
+  save(); renderQuiz(); window.scrollTo({top:0, behavior:smooth()});
+}
+
+function show(v){
+  cur = v;
+  for(const x of ['quiz', 'appunti']){
+    $('view-'+x).hidden = x !== v;
+    $('tab-'+x).setAttribute('aria-selected', String(x === v));
+  }
+  if(v === 'quiz') renderQuiz();
+}
+function go(v){ BACK = null; $('back').hidden = true; show(v); window.scrollTo(0, 0); }
+function goRef(r, from){
+  const el = $(r); if(!el) return;
+  BACK = from; show('appunti'); $('back').hidden = false;
+  el.scrollIntoView({block:'start'});
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+}
+function goBack(){
+  const b = BACK; BACK = null; $('back').hidden = true;
+  show('quiz');
+  if(b){ const el = $(b); if(el) el.scrollIntoView({block:'center'}); }
+}
+
+// Drag & drop (mouse + touch via Pointer Events) per l'esercizio 4 (cloze)
+let DRAG = null, JUST_DRAGGED = false;
+function clearDragUI(){
+  if(DRAG && DRAG.ghost) DRAG.ghost.remove();
+  document.querySelectorAll('.slot.over').forEach(el => el.classList.remove('over'));
+  DRAG = null;
+}
+document.addEventListener('pointerdown', e => {
+  if(e.button !== 0 && e.pointerType === 'mouse') return;
+  const el = e.target.closest('[data-drag-word]');
+  if(!el || el.disabled) return;
+  const ei = +(el.dataset.dragEi ?? el.dataset.dropEi);
+  const word = el.dataset.dragWord;
+  const fromKey = el.dataset.dragFrom || null;
+  if(!word) return;
+  DRAG = {ei, word, fromKey, pointerId: e.pointerId, startX: e.clientX, startY: e.clientY, active: false, ghost: null, overSlot: null};
+});
+document.addEventListener('pointermove', e => {
+  if(!DRAG || e.pointerId !== DRAG.pointerId) return;
+  const dx = e.clientX - DRAG.startX, dy = e.clientY - DRAG.startY;
+  if(!DRAG.active && Math.hypot(dx, dy) > 6){
+    DRAG.active = true;
+    const g = document.createElement('div');
+    g.className = 'drag-ghost';
+    g.textContent = DRAG.word;
+    document.body.appendChild(g);
+    DRAG.ghost = g;
+  }
+  if(!DRAG.active) return;
+  e.preventDefault();
+  const yOff = e.pointerType === 'touch' ? -28 : 0;
+  DRAG.ghost.style.left = e.clientX + 'px';
+  DRAG.ghost.style.top = (e.clientY + yOff) + 'px';
+  const hit = document.elementFromPoint(e.clientX, e.clientY + (e.pointerType === 'touch' ? -10 : 0));
+  const slot = hit && hit.closest(`.slot[data-drop-k][data-drop-ei="${DRAG.ei}"]`);
+  if(DRAG.overSlot && DRAG.overSlot !== slot) DRAG.overSlot.classList.remove('over');
+  DRAG.overSlot = slot || null;
+  if(slot) slot.classList.add('over');
+}, {passive: false});
+function finishDrag(e){
+  if(!DRAG || e.pointerId !== DRAG.pointerId) return;
+  const d = DRAG;
+  clearDragUI();
+  if(!d.active) return;
+  JUST_DRAGGED = true;
+  setTimeout(() => { JUST_DRAGGED = false; }, 0);
+  CLOZE_PICK = null;
+  const targetKey = d.overSlot ? d.overSlot.dataset.dropK : null;
+  if(targetKey && !S.st.chk[targetKey]){
+    const prev = S.st.ans[targetKey] || '';
+    if(d.fromKey && d.fromKey !== targetKey){
+      if(prev) S.st.ans[d.fromKey] = prev; else delete S.st.ans[d.fromKey];
+    }
+    S.st.ans[targetKey] = d.word;
+    touch(); if(MISS) MISS.delete(targetKey);
+    save(); renderQuiz();
+  } else if(d.fromKey && !S.st.chk[d.fromKey]){
+    delete S.st.ans[d.fromKey];
+    save(); renderQuiz();
+  }
+}
+document.addEventListener('pointerup', finishDrag);
+document.addEventListener('pointercancel', finishDrag);
+
+document.addEventListener('click', e => {
+  if(JUST_DRAGGED) return;
+  // Click su parola o spazio dell'esercizio 4 (cloze)
+  const chip = e.target.closest('.chip[data-drag-word]');
+  if(chip && !chip.disabled){
+    const ei = +chip.dataset.dragEi, word = chip.dataset.dragWord;
+    CLOZE_PICK = (CLOZE_PICK && CLOZE_PICK.ei === ei && CLOZE_PICK.word === word) ? null : {ei, word};
+    renderQuiz();
+    return;
+  }
+  const dropSlot = e.target.closest('.slot[data-drop-k]');
+  if(dropSlot){
+    const k = dropSlot.dataset.dropK, ei = +dropSlot.dataset.dropEi;
+    if(S.st.chk[k]) return;
+    if(CLOZE_PICK && CLOZE_PICK.ei === ei){
+      S.st.ans[k] = CLOZE_PICK.word;
+      CLOZE_PICK = null;
+      touch(); if(MISS) MISS.delete(k);
+      save(); renderQuiz();
+    } else if(S.st.ans[k]){
+      delete S.st.ans[k];
+      save(); renderQuiz();
+    }
+    return;
+  }
+  // Click su una definizione del mini cruciverba
+  const clueEl = e.target.closest('.cw-clue');
+  if(clueEl && !e.target.closest('button')){
+    const [ei, ii] = clueEl.dataset.cwClue.split('-').map(Number);
+    selectCwWord(ei, ii);
+    return;
+  }
+  // Click su una casella del mini cruciverba (toggle direzione su incrocio)
+  const cwInp = e.target.closest('.cw-in');
+  if(cwInp && !cwInp.disabled){
+    const ei = +cwInp.dataset.cwEi, r = +cwInp.dataset.cwR, c = +cwInp.dataset.cwC;
+    const ex = S.quiz.ex[ei];
+    const cell = cwMeta(ex).get(r + ',' + c);
+    if(cell){
+      let chosen = cell.words[0];
+      if(CW_SEL && CW_SEL.ei === ei && CW_SEL.r === r && CW_SEL.c === c && cell.words.length > 1){
+        chosen = cell.words.find(w => w.ii !== CW_SEL.ii) || chosen;
+      } else if(CW_SEL && CW_SEL.ei === ei){
+        chosen = cell.words.find(w => w.dir === CW_SEL.dir) || chosen;
+      }
+      CW_SEL = {ei, ii: chosen.ii, r, c, dir: chosen.dir};
+      updateCwHighlight();
+      cwInp.select();
+    }
+    return;
+  }
+  const b = e.target.closest('button'); if(!b) return;
+  const d = b.dataset;
+  if(b.classList.contains('tab')) return go(d.view);
+  if(d.new){ CLOZE_PICK = null; generateQuiz(); BACK = null; $('back').hidden = true; show('quiz'); window.scrollTo({top:0, behavior:smooth()}); return; }
+  if(d.k && d.v !== undefined){
+    if(S.st.chk[d.k]) return;
+    const ex = S.quiz.ex[+d.k.split('-')[0]];
+    S.st.ans[d.k] = (ex.t === 'mc' || ex.t === 'pick') ? +d.v : d.v;
+    touch(); if(MISS) MISS.delete(d.k);
+    save(); return renderQuiz();
+  }
+  if(d.check !== undefined) return check(d.check === 'all' ? 'all' : +d.check, false);
+  if(d.force !== undefined) return check(d.force === 'all' ? 'all' : +d.force, true);
+  if(d.missing){ const first = MISS ? [...MISS][0] : null; WARN = null; renderQuiz(); if(first) scrollToKey(first); return; }
+  if(d.ref) return goRef(d.ref, d.from);
+  if(b.id === 'backBtn') return goBack();
+  if(d.retry) return retryErrors();
+  if(d.reset) return resetCurrent();
+  if(d.cwFlip !== undefined && CW_SEL && CW_SEL.ei === +d.cwFlip){
+    const ex = S.quiz.ex[CW_SEL.ei];
+    const cell = ex && cwMeta(ex).get(CW_SEL.r + ',' + CW_SEL.c);
+    if(cell && cell.words.length > 1){
+      const alt = cell.words.find(w => w.ii !== CW_SEL.ii);
+      if(alt){
+        CW_SEL = {ei: CW_SEL.ei, ii: alt.ii, r: CW_SEL.r, c: CW_SEL.c, dir: alt.dir};
+        updateCwHighlight();
+        focusCwCell(CW_SEL.ei, CW_SEL.r, CW_SEL.c);
+      }
+    }
+    return;
+  }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target, d = t.dataset; if(!d || !d.k) return;
+  if(t.tagName === 'SELECT'){
+    if(S.st.chk[d.k]) return;
+    S.st.ans[d.k] = t.value; touch(); if(MISS) MISS.delete(d.k);
+    save(); renderQuiz();
+  } else if(t.type === 'checkbox'){
+    const r = S.st.rub[d.k] || []; r[+d.i] = t.checked; S.st.rub[d.k] = r;
+    save(); renderQuiz();
+  }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  // Digitazione nel mini cruciverba
+  if(t.classList && t.classList.contains('cw-in')){
+    const ei = +t.dataset.cwEi, r = +t.dataset.cwR, c = +t.dataset.cwC;
+    const ex = S.quiz.ex[ei];
+    const raw = t.value;
+    // Se l'utente sovrascrive una casella già piena, prendi l'ultima lettera digitata
+    const ch = cleanChar(raw.length > 1 ? raw.slice(-1) : raw);
+    t.value = ch;
+    if(!S.st.cw) S.st.cw = {};
+    if(ch) S.st.cw[r + ',' + c] = ch; else delete S.st.cw[r + ',' + c];
+    syncCwAnswers(ei);
+    touch();
+    const cell = cwMeta(ex).get(r + ',' + c);
+    if(cell){
+      cell.words.forEach(w => {
+        const k = ei + '-' + w.ii;
+        if(S.st.ans[k] && MISS){
+          MISS.delete(k);
+          const cl = $('it-' + k); if(cl) cl.classList.remove('miss');
+        }
+      });
+    }
+    const cellBox = t.closest('.cw-cell');
+    if(cellBox && ch) cellBox.classList.remove('miss');
+    save();
+    if(ch){
+      if(!CW_SEL || CW_SEL.ei !== ei || CW_SEL.r !== r || CW_SEL.c !== c){
+        const chosen = cell && cell.words[0];
+        if(chosen) CW_SEL = {ei, ii: chosen.ii, r, c, dir: chosen.dir};
+      }
+      if(CW_SEL) moveCwInWord(ei, CW_SEL.ii, r, c, 1);
+    }
+    return;
+  }
+  if(t.tagName !== 'TEXTAREA' || !t.dataset.k) return;
+  S.st.ans[t.dataset.k] = t.value; touch();
+  if(t.value.trim().length >= 3){
+    if(MISS) MISS.delete(t.dataset.k);
+    const it = t.closest('.it'); if(it) it.classList.remove('miss');
+  }
+  save();
+});
+
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if(!t || !t.classList || !t.classList.contains('cw-in')) return;
+  const ei = +t.dataset.cwEi, r = +t.dataset.cwR, c = +t.dataset.cwC;
+  const ex = S.quiz.ex[ei];
+  if(!ex || ex.t !== 'cw') return;
+  const meta = cwMeta(ex);
+  const cell = meta.get(r + ',' + c);
+
+  if(e.key === 'Backspace'){
+    if(!t.value && CW_SEL && CW_SEL.ei === ei){
+      e.preventDefault();
+      moveCwInWord(ei, CW_SEL.ii, r, c, -1);
+      if(CW_SEL){
+        const prevInp = $(`cw-${ei}-${CW_SEL.r}-${CW_SEL.c}`);
+        if(prevInp && !prevInp.disabled){
+          prevInp.value = '';
+          delete S.st.cw[CW_SEL.r + ',' + CW_SEL.c];
+          syncCwAnswers(ei);
+          save();
+        }
+      }
+    }
+    return;
+  }
+  const arrows = {ArrowLeft:[0,-1,'H'], ArrowRight:[0,1,'H'], ArrowUp:[-1,0,'V'], ArrowDown:[1,0,'V']};
+  if(arrows[e.key]){
+    e.preventDefault();
+    const [dr, dc, prefDir] = arrows[e.key];
+    const nr = r + dr, nc = c + dc;
+    const nextCell = meta.get(nr + ',' + nc);
+    if(nextCell){
+      const chosen = nextCell.words.find(w => w.dir === prefDir) || nextCell.words[0];
+      CW_SEL = {ei, ii: chosen.ii, r: nr, c: nc, dir: chosen.dir};
+      updateCwHighlight();
+      focusCwCell(ei, nr, nc);
+    } else if(cell && cell.words.length > 1){
+      const alt = cell.words.find(w => w.dir === prefDir);
+      if(alt){
+        CW_SEL = {ei, ii: alt.ii, r, c, dir: alt.dir};
+        updateCwHighlight();
+      }
+    }
+  }
+});
+
+document.addEventListener('focusin', e => {
+  const t = e.target;
+  if(!t || !t.classList || !t.classList.contains('cw-in') || t.disabled) return;
+  const ei = +t.dataset.cwEi, r = +t.dataset.cwR, c = +t.dataset.cwC;
+  if(CW_SEL && CW_SEL.ei === ei && CW_SEL.r === r && CW_SEL.c === c) return;
+  const ex = S.quiz.ex[ei];
+  const cell = ex && ex.t === 'cw' && cwMeta(ex).get(r + ',' + c);
+  if(cell){
+    const chosen = (CW_SEL && CW_SEL.ei === ei && cell.words.find(w => w.dir === CW_SEL.dir)) || cell.words[0];
+    CW_SEL = {ei, ii: chosen.ii, r, c, dir: chosen.dir};
+    updateCwHighlight();
+  }
+});
+
+// Avvio
+if(!S.quiz) generateQuiz();
+show('quiz');
+})();
+</script>
+</body>
+</html>
